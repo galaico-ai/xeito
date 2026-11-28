@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Información legal · Con Xeito</title>
+  <meta name="description" content="Aviso legal, política de privacidade e política de cookies de Con Xeito." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1d3b27" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23326934'/%3E%3Cg transform='translate(4 4) scale(1)' fill='none' stroke='%23f5f3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V11'/%3E%3Cpath d='M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z'/%3E%3Cpath d='M12 14c0-3-2.500-5.500-6-5.500 0 3 2.500 5.500 6 5.500Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-next.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      --cal: #f5f3ee; --cal-2: #ebe6da; --paper: #fffdf8; --line: #d9d2c3;
+      --lousa: #22292b; --ink-soft: #4a5350; --carballo: #1d3b27; --prado: #326934; --millo: #e9b949;
+      --display: "Young Serif", Georgia, serif;
+      --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+      --gutter: clamp(16px, 4vw, 40px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--cal); color: var(--lousa); font-family: var(--body); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--prado); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+    :focus-visible { outline: 3px solid var(--lousa); outline-offset: 3px; }
+    .wrap { width: min(760px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); background: var(--cal); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; width: min(1000px, 100% - 2 * var(--gutter)); }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 28px; text-decoration: none; color: var(--lousa); }
+    .logo-mark { width: 38px; height: 38px; border-radius: 50% 50% 50% 8px; background: var(--prado); display: grid; place-items: center; }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .lang-switch { display: flex; gap: 2px; }
+    .lang-switch button { font: 700 15px/1 var(--body); letter-spacing: .04em; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--ink-soft); cursor: pointer; border-radius: 8px; }
+    .lang-switch button:hover { background: var(--cal-2); color: var(--lousa); }
+    .lang-switch button[aria-pressed="true"] { color: var(--lousa); font-weight: 800; box-shadow: inset 0 -3px 0 var(--carballo); border-radius: 0; }
+    main { padding: clamp(36px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); }
+    h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+    h1 { font-size: clamp(34px, 5vw, 48px); }
+    h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: clamp(48px, 7vw, 72px); padding-top: 28px; border-top: 1px solid var(--line); }
+    h3 { font: 700 18px/1.3 var(--body); margin: 28px 0 6px; }
+    p, ul { margin: 0 0 14px; text-wrap: pretty; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .updated { color: var(--ink-soft); font-size: 16px; margin-top: 14px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .toc a { display: inline-block; padding: 8px 0; font-weight: 700; }
+    mark.todo { background: #fbe9b7; color: var(--lousa); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+    .back { display: inline-block; margin-top: 40px; font-weight: 700; padding: 8px 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 16px; color: var(--ink-soft); }
+    /* language blocks */
+    html[lang="gl"] [data-l]:not([data-l="gl"]),
+    html[lang="es"] [data-l]:not([data-l="es"]),
+    html[lang="en"] [data-l]:not([data-l="en"]) { display: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Con Xeito"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f7f4ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5Z"/></svg></span>Con Xeito</a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Idioma / Language">
+      <button type="button" lang="gl" aria-label="GL, Galego" data-lang="gl" aria-pressed="true">GL</button>
+      <button type="button" lang="es" aria-label="ES, Español" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" lang="en" aria-label="EN, English" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ====================== GALEGO ====================== -->
+<div data-l="gl">
+  <h1>Información legal</h1>
+  <p class="updated">Última actualización: 24 de novembro de 2026.</p>
+  <ul class="toc">
+    <li><a href="#aviso-legal">Aviso legal</a></li>
+    <li><a href="#privacidade">Política de privacidade</a></li>
+    <li><a href="#cookies">Política de cookies</a></li>
+  </ul>
+
+  <h2 id="aviso-legal">Aviso legal</h2>
+  <h3>Titular do sitio web</h3>
+  <p>Este sitio web, conxeito.space, ofrécese baixo o nome comercial Con Xeito. Datos do titular, segundo a Lei 34/2002 de servizos da sociedade da información (LSSI):</p>
+  <ul>
+    <li>Titular: <mark class="todo">PENDENTE: nome e apelidos ou razón social</mark></li>
+    <li>NIF/CIF: <mark class="todo">PENDENTE</mark></li>
+    <li>Domicilio: <mark class="todo">PENDENTE: enderezo completo</mark></li>
+    <li>Correo electrónico: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a></li>
+    <li>Rexistro Mercantil: <mark class="todo">PENDENTE: só se o titular é unha sociedade inscrita</mark></li>
+  </ul>
+  <h3>Obxecto</h3>
+  <p>Este sitio presenta os servizos de Con Xeito a pequenos negocios do rural galego e permite solicitar unha primeira visita gratuíta. Usar o sitio supón aceptar este aviso legal.</p>
+  <h3>Propiedade intelectual</h3>
+  <p>Os textos, as ilustracións, o deseño e o código do sitio son propiedade do titular ou úsanse con licenza. Non se poden copiar, distribuír nin transformar sen autorización por escrito, salvo nos casos que permita a lei. As tipografías Atkinson Hyperlegible Next e Young Serif distribúense baixo a licenza SIL Open Font License 1.1.</p>
+  <h3>Responsabilidade</h3>
+  <p>Facemos o posible por manter a información correcta e actualizada, pero non garantimos que estea libre de erros nin que o sitio funcione sen interrupcións. As referencias a axudas e subvencións son informativas: as condicións, os prazos e as convocatorias abertas dependen de cada organismo, e hai que consultalos nas súas webs oficiais. Os exemplos de casos e as notas dunha visita son ilustrativos e non corresponden a clientes reais.</p>
+  <h3>Ligazóns a outros sitios</h3>
+  <p>O sitio inclúe ligazóns a webs de terceiros (organismos públicos, WhatsApp). Non controlamos o seu contido nin as súas políticas e non respondemos delas.</p>
+  <h3>Lexislación e xurisdición</h3>
+  <p>Este aviso réxese pola lexislación española. Para calquera controversia, e salvo que a norma de consumo aplicable dispoña outra cousa, as partes someteranse aos xulgados e tribunais do domicilio do titular. As persoas consumidoras poden acudir tamén aos do seu propio domicilio.</p>
+
+  <h2 id="privacidade">Política de privacidade</h2>
+  <h3>Responsable do tratamento</h3>
+  <p><mark class="todo">PENDENTE: mesmo titular, NIF e domicilio do aviso legal</mark>. Contacto en materia de protección de datos: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a>.</p>
+  <h3>Que datos recollemos</h3>
+  <p>Só os que escribes no formulario de contacto:</p>
+  <ul>
+    <li>Obrigatorios: nome e teléfono ou WhatsApp.</li>
+    <li>Opcionais: o que che gustaría mellorar, nome do negocio, tipo de negocio e correo electrónico.</li>
+    <li>Tamén gardamos o idioma no que estabas a ver a páxina, para respondernos nel.</li>
+  </ul>
+  <p>Se nos escribes ou chamas por WhatsApp, teléfono ou correo, tratamos os datos que nos dás nesa conversa coa mesma finalidade.</p>
+  <h3>Para que os usamos e con que base legal</h3>
+  <ul>
+    <li>Atender a túa solicitude, chamarte para acordar o día da visita e contestar as túas dúbidas. Base legal: o teu consentimento (art. 6.1.a RGPD), que dás ao enviar o formulario ou ao escribirnos, e a aplicación de medidas precontractuais a petición túa (art. 6.1.b RGPD).</li>
+    <li>Non os usamos para enviar publicidade nin para tomar decisións automatizadas ou elaborar perfís.</li>
+  </ul>
+  <h3>Quen recibe os datos</h3>
+  <ul>
+    <li>Web3Forms (web3forms.com), servizo que procesa o formulario e nos reenvía a mensaxe por correo, como encargado do tratamento. <mark class="todo">PENDENTE: confirmar na súa política onde ten os servidores, se hai transferencia fóra do Espazo Económico Europeo (e con que garantías) e asinar o contrato de encargado</mark>.</li>
+    <li>O provedor do correo de hello@conxeito.space. <mark class="todo">PENDENTE: indicar o provedor</mark>.</li>
+    <li>Non cedemos os datos a ninguén máis, salvo obriga legal.</li>
+  </ul>
+  <h3>Canto tempo os gardamos</h3>
+  <p>Mentres xestionamos a túa solicitude e, despois, o tempo necesario para atender posibles responsabilidades legais. Se a conversa non leva a ningunha visita, borramos os datos pasados 12 meses. <mark class="todo">PENDENTE: confirmar este prazo</mark>.</p>
+  <h3>Os teus dereitos</h3>
+  <p>Podes pedirnos en calquera momento o acceso aos teus datos, a súa rectificación ou supresión, a limitación ou a oposición ao tratamento e a portabilidade. Tamén podes retirar o consentimento cando queiras, sen que afecte ao tratamento anterior. Escríbenos a <a href="mailto:hello@conxeito.space">hello@conxeito.space</a> indicando o dereito que queres exercer; contestamos nun mes como máximo.</p>
+  <p>Se pensas que non tratamos ben os teus datos, podes presentar unha reclamación ante a Axencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+  <h3>Outros canais</h3>
+  <p>O botón de WhatsApp leva á aplicación de WhatsApp, cuxo tratamento de datos depende da política de WhatsApp (Meta). As chamadas rexéranse polas condicións da túa operadora.</p>
+  <h3>Persoas menores</h3>
+  <p>O sitio está dirixido a persoas adultas con negocio. Non recollemos datos de menores de forma intencionada.</p>
+
+  <h2 id="cookies">Política de cookies</h2>
+  <p>Este sitio non usa cookies propias nin de terceiros, non ten analítica nin publicidade, e non carga recursos de redes externas: as tipografías aloxámolas no propio sitio.</p>
+  <h3>Almacenamento local</h3>
+  <p>Para lembrar o idioma que escolles, o sitio garda unha clave chamada <code>lang</code> no almacenamento local do teu navegador. É un dato técnico, non identifica a ninguén, non se envía a ningún servidor e non require consentimento. Podes borrala cando queiras desde a configuración do navegador.</p>
+  <h3>Cambios</h3>
+  <p>Se un día engadimos analítica, mapas ou outro servizo que use cookies, actualizaremos esta política e pediremos o teu consentimento antes de activalas.</p>
+
+  <a class="back" href="index.html">← Volver ao inicio</a>
+</div>
+
+<!-- ====================== ESPAÑOL ====================== -->
+<div data-l="es">
+  <h1>Información legal</h1>
+  <p class="updated">Última actualización: 24 de noviembre de 2026.</p>
+  <ul class="toc">
+    <li><a href="#aviso-legal-es">Aviso legal</a></li>
+    <li><a href="#privacidad-es">Política de privacidad</a></li>
+    <li><a href="#cookies-es">Política de cookies</a></li>
+  </ul>
+
+  <h2 id="aviso-legal-es">Aviso legal</h2>
+  <h3>Titular del sitio web</h3>
+  <p>Este sitio web, conxeito.space, se ofrece bajo el nombre comercial Con Xeito. Datos del titular, según la Ley 34/2002 de servicios de la sociedad de la información (LSSI):</p>
+  <ul>
+    <li>Titular: <mark class="todo">PENDIENTE: nombre y apellidos o razón social</mark></li>
+    <li>NIF/CIF: <mark class="todo">PENDIENTE</mark></li>
+    <li>Domicilio: <mark class="todo">PENDIENTE: dirección completa</mark></li>
+    <li>Correo electrónico: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a></li>
+    <li>Registro Mercantil: <mark class="todo">PENDIENTE: solo si el titular es una sociedad inscrita</mark></li>
+  </ul>
+  <h3>Objeto</h3>
+  <p>Este sitio presenta los servicios de Con Xeito a pequeños negocios del rural gallego y permite solicitar una primera visita gratuita. Usar el sitio supone aceptar este aviso legal.</p>
+  <h3>Propiedad intelectual</h3>
+  <p>Los textos, las ilustraciones, el diseño y el código del sitio son propiedad del titular o se usan con licencia. No se pueden copiar, distribuir ni transformar sin autorización por escrito, salvo en los casos que permita la ley. Las tipografías Atkinson Hyperlegible Next y Young Serif se distribuyen bajo la licencia SIL Open Font License 1.1.</p>
+  <h3>Responsabilidad</h3>
+  <p>Hacemos lo posible por mantener la información correcta y actualizada, pero no garantizamos que esté libre de errores ni que el sitio funcione sin interrupciones. Las referencias a ayudas y subvenciones son informativas: las condiciones, los plazos y las convocatorias abiertas dependen de cada organismo y hay que consultarlos en sus webs oficiales. Los ejemplos de casos y las notas de una visita son ilustrativos y no corresponden a clientes reales.</p>
+  <h3>Enlaces a otros sitios</h3>
+  <p>El sitio incluye enlaces a webs de terceros (organismos públicos, WhatsApp). No controlamos su contenido ni sus políticas y no respondemos de ellas.</p>
+  <h3>Legislación y jurisdicción</h3>
+  <p>Este aviso se rige por la legislación española. Para cualquier controversia, y salvo que la norma de consumo aplicable disponga otra cosa, las partes se someterán a los juzgados y tribunales del domicilio del titular. Las personas consumidoras pueden acudir también a los de su propio domicilio.</p>
+
+  <h2 id="privacidad-es">Política de privacidad</h2>
+  <h3>Responsable del tratamiento</h3>
+  <p><mark class="todo">PENDIENTE: mismo titular, NIF y domicilio del aviso legal</mark>. Contacto en materia de protección de datos: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a>.</p>
+  <h3>Qué datos recogemos</h3>
+  <p>Solo los que escribes en el formulario de contacto:</p>
+  <ul>
+    <li>Obligatorios: nombre y teléfono o WhatsApp.</li>
+    <li>Opcionales: lo que te gustaría mejorar, nombre del negocio, tipo de negocio y correo electrónico.</li>
+    <li>También guardamos el idioma en el que veías la página, para responderte en él.</li>
+  </ul>
+  <p>Si nos escribes o llamas por WhatsApp, teléfono o correo, tratamos los datos que nos das en esa conversación con la misma finalidad.</p>
+  <h3>Para qué los usamos y con qué base legal</h3>
+  <ul>
+    <li>Atender tu solicitud, llamarte para acordar el día de la visita y resolver tus dudas. Base legal: tu consentimiento (art. 6.1.a RGPD), que das al enviar el formulario o al escribirnos, y la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD).</li>
+    <li>No los usamos para enviar publicidad ni para tomar decisiones automatizadas o elaborar perfiles.</li>
+  </ul>
+  <h3>Quién recibe los datos</h3>
+  <ul>
+    <li>Web3Forms (web3forms.com), servicio que procesa el formulario y nos reenvía el mensaje por correo, como encargado del tratamiento. <mark class="todo">PENDIENTE: confirmar en su política dónde tiene los servidores, si hay transferencia fuera del Espacio Económico Europeo (y con qué garantías) y firmar el contrato de encargado</mark>.</li>
+    <li>El proveedor del correo de hello@conxeito.space. <mark class="todo">PENDIENTE: indicar el proveedor</mark>.</li>
+    <li>No cedemos los datos a nadie más, salvo obligación legal.</li>
+  </ul>
+  <h3>Cuánto tiempo los guardamos</h3>
+  <p>Mientras gestionamos tu solicitud y, después, el tiempo necesario para atender posibles responsabilidades legales. Si la conversación no lleva a ninguna visita, borramos los datos pasados 12 meses. <mark class="todo">PENDIENTE: confirmar este plazo</mark>.</p>
+  <h3>Tus derechos</h3>
+  <p>Puedes pedirnos en cualquier momento el acceso a tus datos, su rectificación o supresión, la limitación o la oposición al tratamiento y la portabilidad. También puedes retirar el consentimiento cuando quieras, sin que afecte al tratamiento anterior. Escríbenos a <a href="mailto:hello@conxeito.space">hello@conxeito.space</a> indicando el derecho que quieres ejercer; contestamos en un mes como máximo.</p>
+  <p>Si crees que no tratamos bien tus datos, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+  <h3>Otros canales</h3>
+  <p>El botón de WhatsApp lleva a la aplicación de WhatsApp, cuyo tratamiento de datos depende de la política de WhatsApp (Meta). Las llamadas se rigen por las condiciones de tu operadora.</p>
+  <h3>Menores</h3>
+  <p>El sitio está dirigido a personas adultas con negocio. No recogemos datos de menores de forma intencionada.</p>
+
+  <h2 id="cookies-es">Política de cookies</h2>
+  <p>Este sitio no usa cookies propias ni de terceros, no tiene analítica ni publicidad, y no carga recursos de redes externas: las tipografías están alojadas en el propio sitio.</p>
+  <h3>Almacenamiento local</h3>
+  <p>Para recordar el idioma que eliges, el sitio guarda una clave llamada <code>lang</code> en el almacenamiento local de tu navegador. Es un dato técnico, no identifica a nadie, no se envía a ningún servidor y no requiere consentimiento. Puedes borrarla cuando quieras desde la configuración del navegador.</p>
+  <h3>Cambios</h3>
+  <p>Si algún día añadimos analítica, mapas u otro servicio que use cookies, actualizaremos esta política y pediremos tu consentimiento antes de activarlas.</p>
+
+  <a class="back" href="index.html">← Volver al inicio</a>
+</div>
+
+<!-- ====================== ENGLISH ====================== -->
+<div data-l="en">
+  <h1>Legal information</h1>
+  <p class="updated">Last updated: 24 November 2026. This is a courtesy translation. The Galician and Spanish versions prevail.</p>
+  <ul class="toc">
+    <li><a href="#legal-notice">Legal notice</a></li>
+    <li><a href="#privacy">Privacy policy</a></li>
+    <li><a href="#cookie-policy">Cookie policy</a></li>
+  </ul>
+
+  <h2 id="legal-notice">Legal notice</h2>
+  <h3>Website owner</h3>
+  <p>This website, conxeito.space, is offered under the trade name Con Xeito. Owner details, as required by Spanish Law 34/2002 on information society services:</p>
+  <ul>
+    <li>Owner: <mark class="todo">PENDING: full name or company name</mark></li>
+    <li>Tax ID (NIF/CIF): <mark class="todo">PENDING</mark></li>
+    <li>Address: <mark class="todo">PENDING: full address</mark></li>
+    <li>Email: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a></li>
+    <li>Commercial Registry: <mark class="todo">PENDING: only if the owner is a registered company</mark></li>
+  </ul>
+  <h3>Purpose</h3>
+  <p>This site presents Con Xeito's services to small businesses in rural Galicia and lets you request a free first visit. Using the site means accepting this notice.</p>
+  <h3>Intellectual property</h3>
+  <p>The texts, illustrations, design and code of the site belong to the owner or are used under licence. They may not be copied, distributed or modified without written permission, except where the law allows it. The typefaces Atkinson Hyperlegible Next and Young Serif are distributed under the SIL Open Font License 1.1.</p>
+  <h3>Liability</h3>
+  <p>We do our best to keep the information correct and up to date, but we do not guarantee that it is free of errors or that the site will run without interruption. References to grants and subsidies are for information only: conditions, deadlines and open calls depend on each agency and must be checked on their official websites. The example cases and the visit notes are illustrative and do not refer to real clients.</p>
+  <h3>Links to other sites</h3>
+  <p>The site links to third-party websites (public bodies, WhatsApp). We do not control their content or policies and are not responsible for them.</p>
+  <h3>Governing law</h3>
+  <p>This notice is governed by Spanish law. Unless applicable consumer law says otherwise, disputes go to the courts of the owner's address. Consumers may also use the courts of their own address.</p>
+
+  <h2 id="privacy">Privacy policy</h2>
+  <h3>Data controller</h3>
+  <p><mark class="todo">PENDING: same owner, tax ID and address as the legal notice</mark>. Data protection contact: <a href="mailto:hello@conxeito.space">hello@conxeito.space</a>.</p>
+  <h3>Data we collect</h3>
+  <p>Only what you type in the contact form:</p>
+  <ul>
+    <li>Required: name and phone or WhatsApp number.</li>
+    <li>Optional: what you would like to improve, business name, type of business and email.</li>
+    <li>We also keep the language you were viewing the page in, so we can answer in it.</li>
+  </ul>
+  <p>If you write or call us by WhatsApp, phone or email, we process the data you give us in that conversation for the same purpose.</p>
+  <h3>Purpose and legal basis</h3>
+  <ul>
+    <li>To handle your request, call you to agree a day for the visit and answer your questions. Legal basis: your consent (Art. 6.1.a GDPR), given when you submit the form or write to us, and pre-contractual measures taken at your request (Art. 6.1.b GDPR).</li>
+    <li>We do not use your data for advertising, automated decisions or profiling.</li>
+  </ul>
+  <h3>Who receives the data</h3>
+  <ul>
+    <li>Web3Forms (web3forms.com), a service that processes the form and forwards the message to us by email, acting as data processor. <mark class="todo">PENDING: confirm in their policy where their servers are, whether data leaves the European Economic Area (and under what safeguards) and sign the processor agreement</mark>.</li>
+    <li>The email provider for hello@conxeito.space. <mark class="todo">PENDING: name the provider</mark>.</li>
+    <li>We do not pass data to anyone else, except where the law requires it.</li>
+  </ul>
+  <h3>Retention</h3>
+  <p>While we handle your request and, afterwards, for as long as needed to meet possible legal liabilities. If the conversation does not lead to a visit, we delete the data after 12 months. <mark class="todo">PENDING: confirm this period</mark>.</p>
+  <h3>Your rights</h3>
+  <p>You can ask us at any time for access to your data, rectification or erasure, restriction of or objection to processing, and portability. You can also withdraw consent whenever you like, without affecting earlier processing. Write to <a href="mailto:hello@conxeito.space">hello@conxeito.space</a> saying which right you want to use; we reply within one month.</p>
+  <p>If you think we are not handling your data properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+  <h3>Other channels</h3>
+  <p>The WhatsApp button opens the WhatsApp app, whose data processing follows WhatsApp's (Meta) policy. Phone calls follow your carrier's terms.</p>
+  <h3>Minors</h3>
+  <p>The site is aimed at adults who run a business. We do not knowingly collect data from minors.</p>
+
+  <h2 id="cookie-policy">Cookie policy</h2>
+  <p>This site uses no first-party or third-party cookies, has no analytics or advertising, and loads no resources from external networks: the typefaces are hosted on the site itself.</p>
+  <h3>Local storage</h3>
+  <p>To remember the language you choose, the site stores a key called <code>lang</code> in your browser's local storage. It is technical data, it does not identify anyone, it is not sent to any server and it needs no consent. You can delete it at any time from your browser settings.</p>
+  <h3>Changes</h3>
+  <p>If we ever add analytics, maps or another service that uses cookies, we will update this policy and ask for your consent before turning them on.</p>
+
+  <a class="back" href="index.html">← Back to home</a>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">© <span id="year"></span> Con Xeito</div>
+</footer>
+
+<script>
+  (function () {
+    var SUPPORTED = ["gl", "es", "en"];
+    var lang = "gl";
+    try { var saved = localStorage.getItem("lang"); if (SUPPORTED.indexOf(saved) > -1) lang = saved; } catch (_) {}
+    var titles = { gl: "Información legal · Con Xeito", es: "Información legal · Con Xeito", en: "Legal information · Con Xeito" };
+    var buttons = document.querySelectorAll(".lang-switch button");
+    function setLang(l) {
+      document.documentElement.lang = l;
+      document.title = titles[l];
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
+      try { localStorage.setItem("lang", l); } catch (_) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLang(lang);
+    // Spanish and English blocks use their own anchor ids; map a hash from the footer links to them.
+    var map = { es: { "#aviso-legal": "#aviso-legal-es", "#privacidade": "#privacidad-es", "#cookies": "#cookies-es" }, en: { "#aviso-legal": "#legal-notice", "#privacidade": "#privacy", "#cookies": "#cookie-policy" } };
+    function jump() {
+      var h = location.hash, t = map[document.documentElement.lang] && map[document.documentElement.lang][h];
+      var el = document.querySelector(t || h || "#none");
+      if (el) el.scrollIntoView();
+    }
+    jump();
+  })();
+</script>
+</body>
+</html>

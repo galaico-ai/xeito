@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Con Xeito — O rural tamén pode ir por diante</title>
+  <meta name="description" content="Axudamos a pequenos negocios do rural galego a traballar mellor coa tecnoloxía: automatizamos tarefas, creamos ferramentas dixitais e conectamos o mundo físico. A primeira visita é de balde." />
+  <meta name="theme-color" content="#1d3b27" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23326934'/%3E%3Cg transform='translate(4 4) scale(1)' fill='none' stroke='%23f5f3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21V11'/%3E%3Cpath d='M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z'/%3E%3Cpath d='M12 14c0-3-2.500-5.500-6-5.500 0 3 2.500 5.500 6 5.500Z'/%3E%3C/g%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Con Xeito" />
+  <meta property="og:locale" content="gl_ES" />
+  <meta property="og:title" content="Con Xeito — O rural tamén pode ir por diante" />
+  <meta property="og:description" content="Axudamos a pequenos negocios do rural galego a traballar mellor coa tecnoloxía. A primeira visita é de balde." />
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-next.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Young Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/young-serif-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      --cal: #f5f3ee;          /* whitewash ground */
+      --cal-2: #ebe6da;        /* sun-warmed granite */
+      --paper: #fffdf8;
+      --line: #d9d2c3;
+      --field: #857f70;
+      --lousa: #22292b;        /* slate ink */
+      --ink-soft: #4a5350;
+      --carballo: #1d3b27;     /* oak green */
+      --prado: #326934;        /* meadow green */
+      --prado-soft: #e2ebd7;
+      --millo: #e9b949;        /* corn yellow: the action colour */
+      --millo-hover: #f2c95f;
+      --millo-ink: #7a5608;
+      --tella: #b5482a;        /* roof tile: errors only */
+      --on-dark: #f5f3ee;
+      --on-dark-soft: #c6d3c1;
+      --display: "Young Serif", Georgia, serif;
+      --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+      --max: 1200px;
+      --gutter: clamp(16px, 4vw, 40px);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; scrollbar-color: var(--prado) var(--cal-2); }
+    body {
+      margin: 0; background: var(--cal); color: var(--lousa);
+      font-family: var(--body); font-size: 18px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; caret-color: var(--prado);
+    }
+    ::selection { background: var(--millo); color: var(--lousa); }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+    p, li { margin: 0; text-wrap: pretty; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 3px solid var(--lousa); outline-offset: 3px; }
+    .sectors :focus-visible, .contact :focus-visible { outline-color: var(--millo); }
+    .contact form.visit-form :focus-visible { outline-color: var(--lousa); }
+    main:focus { outline: none; }
+    .skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--lousa); color: var(--cal); padding: 12px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    .wrap { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+    .sec { padding: clamp(72px, 10vw, 128px) 0; }
+    .sec-head { max-width: 46rem; margin-bottom: clamp(40px, 5vw, 64px); }
+    .sec-head h2 { font-size: clamp(36px, 5vw, 60px); }
+    .sec-head p { margin-top: 18px; font-size: 20px; color: var(--ink-soft); max-width: 38rem; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 14px 24px; border-radius: 12px; border: 0; cursor: pointer;
+      font: 700 17px/1.2 var(--body); text-decoration: none;
+      transition: background .2s, transform .2s var(--ease-out), box-shadow .2s;
+    }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-main { background: var(--millo); color: var(--lousa); box-shadow: 0 6px 16px -8px rgba(122, 86, 8, .55); }
+    .btn-main:hover { background: var(--millo-hover); transform: translateY(-1px); }
+    .btn-main:active { transform: none; }
+    .btn-line { background: transparent; color: var(--lousa); box-shadow: inset 0 0 0 2px var(--lousa); }
+    .btn-line:hover { background: var(--lousa); color: var(--cal); }
+    .btn-wa { background: #1a7642; color: #fff; }
+    .btn-wa:hover { background: #145f35; }
+    .contact .btn-wa { background: transparent; box-shadow: inset 0 0 0 2px var(--on-dark); }
+    .contact .btn-wa:hover { background: var(--on-dark); color: var(--carballo); }
+    .btn-light { background: var(--on-dark); color: var(--carballo); }
+    .btn-light:hover { background: #fff; }
+    .btn[disabled] { opacity: .6; cursor: progress; }
+
+    /* ---------- Nav ---------- */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(245, 243, 238, .94); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .nav.scrolled { border-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 29px; text-decoration: none; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 50% 50% 50% 8px; background: var(--prado); display: grid; place-items: center; }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .nav-links { display: flex; gap: 28px; font-weight: 600; font-size: 16px; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; padding: 6px 0; }
+    .nav-links a:hover { color: var(--lousa); text-decoration: underline; text-decoration-color: var(--millo); text-decoration-thickness: 3px; }
+    .menu-cta { display: none; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { min-height: 44px; padding: 10px 18px; font-size: 16px; }
+    .lang-switch { display: flex; gap: 2px; }
+    .lang-switch button {
+      font: 700 15px/1 var(--body); letter-spacing: .04em; min-width: 44px; min-height: 44px;
+      border: 0; background: none; color: var(--ink-soft); cursor: pointer; border-radius: 8px;
+    }
+    .lang-switch button:hover { background: var(--cal-2); color: var(--lousa); }
+    .lang-switch button[aria-pressed="true"] { color: var(--lousa); font-weight: 800; box-shadow: inset 0 -3px 0 var(--carballo); border-radius: 0; }
+    .menu-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--lousa); min-width: 44px; min-height: 44px; }
+    .menu-toggle svg { width: 26px; height: 26px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(40px, 6vw, 72px) 0 0; }
+    .hero-top { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: end; }
+    .hero h1 { font-size: clamp(48px, 7.4vw, 100px); line-height: .98; letter-spacing: -0.02em; }
+    .hero h1 em {
+      font-style: normal; color: var(--prado);
+      background: linear-gradient(var(--millo), var(--millo)) 0 88% / 100% .14em no-repeat;
+    }
+    @media (max-width: 340px) { .hero h1 { font-size: 42px; } .hero h1 em { white-space: nowrap; } }
+    .hero-side { padding-bottom: 10px; }
+    .hero-lead { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-note { margin-top: 16px; font-size: 16px; color: var(--ink-soft); }
+    .hero-note b { color: var(--prado); }
+
+    .land { margin-top: clamp(36px, 5vw, 56px); position: relative; }
+    .land-art { border-radius: 24px; overflow: hidden; aspect-ratio: 1200 / 300; background: #f7ecd2; }
+    .land-art svg { width: 100%; height: 100%; }
+    .mk circle { fill: var(--millo); stroke: var(--lousa); stroke-width: 3; }
+    .mk text { font: 700 19px var(--body); fill: var(--lousa); text-anchor: middle; dominant-baseline: central; }
+    .mk-ring { fill: none; stroke: var(--millo); stroke-width: 3; opacity: 0; }
+    .land-key { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .land-key a {
+      display: flex; align-items: center; gap: 14px; padding: 22px 8px 22px 0;
+      text-decoration: none; font-weight: 700; font-size: 18px; line-height: 1.3;
+    }
+    .land-key a + a { padding-left: 20px; border-left: 1px solid var(--line); }
+    .land-key a:hover span:last-child { text-decoration: underline; text-decoration-color: var(--millo); text-decoration-thickness: 3px; }
+    .num {
+      flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--millo); color: var(--lousa); font: 700 17px/1 var(--body);
+    }
+
+    /* landscape entrance: the one authored moment */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .land.on .mk-ring { animation: ring 2.2s var(--ease-out) 2; transform-box: fill-box; transform-origin: center; }
+      .js .land.on .mk:nth-of-type(2) .mk-ring { animation-delay: .35s; }
+      .js .land.on .mk:nth-of-type(3) .mk-ring { animation-delay: .7s; }
+    }
+    @keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+
+    /* ---------- Three ways ---------- */
+    .ways { border-top: 1px solid var(--line); }
+    .way {
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px);
+      align-items: center; padding: clamp(36px, 5vw, 56px) 0; border-bottom: 1px solid var(--line);
+    }
+    .way-art { border-radius: 22px; overflow: hidden; aspect-ratio: 32 / 22; }
+    .way-art svg { width: 100%; height: 100%; }
+    .way h3 { font-size: clamp(30px, 3.4vw, 44px); display: flex; align-items: baseline; gap: 16px; }
+    .way h3 .num { transform: translateY(-4px); }
+    .way-intro { margin-top: 14px; font-size: 21px; line-height: 1.5; max-width: 34rem; }
+    .way ul { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; }
+    .way li { position: relative; padding-left: 26px; color: var(--ink-soft); }
+    .way li b { display: block; color: var(--lousa); font-weight: 700; }
+    .way li span { display: block; margin-top: 2px; }
+    .way li::before {
+      content: ""; position: absolute; left: 0; top: .4em; width: 12px; height: 12px;
+      border-radius: 50% 50% 50% 2px; background: var(--prado); transform: rotate(-45deg);
+    }
+    .ways-close { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+    .ways-foot { font-size: 20px; max-width: 40rem; }
+    .ways-foot b { color: var(--prado); }
+
+    /* ---------- Sectors (use cases) ---------- */
+    .sectors { background: var(--carballo); color: var(--on-dark); }
+    .sectors .sec-head p { color: var(--on-dark-soft); }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 36px; }
+    .tab { min-width: 0; }
+    .tab {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px 8px 8px; min-height: 60px; border-radius: 14px; cursor: pointer;
+      font: 700 16px/1.25 var(--body); text-align: left; color: var(--on-dark-soft);
+      background: rgba(245, 243, 238, .06); border: 1.5px solid rgba(245, 243, 238, .14);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tab:hover { color: var(--on-dark); background: rgba(245, 243, 238, .1); }
+    .tab[aria-selected="true"] { background: var(--on-dark); color: var(--carballo); border-color: var(--on-dark); }
+    .tab-thumb { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; }
+    .tab-thumb svg { width: 100%; height: 100%; }
+    @media (max-width: 600px) {
+      .tabs { grid-template-columns: 1fr 1fr; }
+      .tab { gap: 8px; padding: 6px 8px 6px 6px; font-size: 16px; overflow-wrap: break-word; hyphens: manual; }
+      .tab-thumb { width: 28px; height: 28px; border-radius: 8px; }
+      .tab span:last-child { max-width: none; min-width: 0; }
+    }
+    @media (max-width: 380px) { .tabs { grid-template-columns: 1fr; } }
+    
+    .tab, summary { text-wrap: balance; }
+    .panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .panel[hidden] { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel.enter { animation: panel-in .45s var(--ease-out); }
+    }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+    .panel-art { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; }
+    .panel-art svg { width: 100%; height: 100%; }
+    .panel-lead { margin-top: 18px; color: var(--on-dark-soft); }
+    .panel h3.sector-name { font-size: 30px; margin-top: 20px; }
+    .cases li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; padding: 24px 0; border-top: 1px solid rgba(245, 243, 238, .16); }
+    .cases li:first-child { border-top: 0; padding-top: 0; }
+    .cases .num { background: var(--millo); }
+    .case-line { display: inline-block; margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--millo); }
+    .cases h4 { margin: 6px 0 6px; font: 400 24px/1.2 var(--display); }
+    .cases p { color: var(--on-dark-soft); }
+    .sectors-foot { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding-top: 28px; border-top: 1px solid rgba(245, 243, 238, .16); }
+    .sectors-foot p { font-size: 19px; }
+
+    /* ---------- Visit ---------- */
+    .visit-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+    .visit h2 { font-size: clamp(40px, 5.4vw, 68px); }
+    .visit-lead { margin-top: 20px; font-size: 21px; line-height: 1.5; max-width: 36rem; }
+    .visit-lead b { background: linear-gradient(var(--millo), var(--millo)) 0 92% / 100% .3em no-repeat; }
+    .steps { margin-top: 40px; counter-reset: s; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .steps li::before {
+      content: counter(s); font-family: var(--body); font-weight: 700; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      border: 2px solid var(--prado); color: var(--prado); 
+    }
+    .steps h3 { font-size: 24px; margin-bottom: 4px; }
+    .steps p { color: var(--ink-soft); }
+    .visit-cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* visit notes: flat paper sheet */
+    .notebook {
+      position: sticky; top: 104px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 14px; padding: 28px 28px 24px; font-size: 17px;
+    }
+    .nb-title { font: 400 26px/1.2 var(--display); }
+    .nb-sub { color: var(--ink-soft); margin-top: 4px; }
+    .nb-h { font-weight: 700; margin-top: 24px; padding-bottom: 6px; }
+    .nb-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+    .nb-row .arrow { flex-shrink: 0; width: 12px; height: 2px; background: var(--prado); margin-top: .7em; }
+    .nb-pill { align-self: flex-start; font: 700 16px/1.3 var(--body); color: var(--lousa); background: var(--millo); border-radius: 14px; padding: 3px 12px; }
+    .nb-prop { flex-direction: column; gap: 6px; }
+    .nb-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
+
+    /* ---------- About ---------- */
+    .about { border-top: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: start; }
+    .about-grid .sec-head { margin-bottom: 0; }
+    @media (min-width: 901px) { .about-grid .sec-head { position: sticky; top: 104px; } }
+    .about-grid .sec-head p + p { margin-top: 14px; }
+    .about-area { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 700; color: var(--prado); }
+    .about-area svg { width: 20px; height: 20px; }
+    .founder { border-top: 4px solid var(--prado); padding-top: 26px; }
+    .founder + .founder { margin-top: 44px; }
+    .founder-head { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+    .founder-photo {
+      width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+      background: var(--prado-soft); color: var(--prado); display: grid; place-items: center;
+      font: 400 26px var(--display);
+    }
+    .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .founder-name { display: block; font: 400 28px/1.2 var(--display); }
+    .founder-head small { text-wrap: balance; color: var(--ink-soft); font-size: 16px; line-height: 1.4; display: block; margin-top: 4px; }
+    .founder p { color: var(--ink-soft); max-width: 52ch; }
+    .founder-li { display: inline-flex; margin-top: 10px; padding-block: 10px; font-weight: 700; color: var(--prado); }
+
+    /* ---------- Grants ---------- */
+    .grants { background: var(--cal-2); }
+    .grants .sec-head { margin-bottom: 32px; }
+    .grants details.programs { border: 0; }
+    .grants details.programs summary {
+      display: inline-flex; justify-content: flex-start; gap: 12px; padding: 12px 20px; min-height: 52px;
+      border-radius: 12px; box-shadow: inset 0 0 0 2px var(--lousa); font-size: 17px;
+    }
+    .grants details.programs summary:hover { background: var(--lousa); color: var(--cal); }
+    .grants details.programs summary::after { border-color: currentColor; margin-right: 0; }
+    .grant-cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+    .grant { padding: 0 clamp(20px, 3vw, 36px); border-left: 1px solid var(--line); }
+    .grant:first-child { padding-left: 0; border-left: 0; }
+    .grant h3 { font-size: 26px; display: flex; align-items: center; gap: 12px; }
+    .grant-flag { font: 700 14px/1 var(--body); letter-spacing: .06em; color: var(--prado); border: 2px solid currentColor; border-radius: 6px; padding: 4px 7px; }
+    .grant ul { margin-top: 20px; display: grid; gap: 14px; }
+    .grant li { color: var(--ink-soft); font-size: 17px; }
+    .grant li b { color: var(--lousa); }
+    .grant-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; }
+    .grant-links a { font-weight: 700; color: var(--prado); font-size: 16px; padding-block: 8px; }
+    a.ext::after {
+      content: ""; display: inline-block; width: .7em; height: .7em; margin-left: .25em; vertical-align: 0; background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 88px); }
+    .faq-wrap .sec-head p a { color: var(--prado); font-weight: 700; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      font-weight: 700; font-size: 19px; padding: 22px 0; min-height: 44px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: ""; flex-shrink: 0; width: 14px; height: 14px; margin-right: 4px;
+      border-right: 2.5px solid var(--prado); border-bottom: 2.5px solid var(--prado);
+      transform: rotate(45deg) translateY(-4px); transition: transform .3s var(--ease-out);
+    }
+    details[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+    details p { color: var(--ink-soft); padding-bottom: 24px; max-width: 40rem; }
+
+    /* ---------- Contact ---------- */
+    .contact { background: var(--prado); color: var(--on-dark); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(36px, 6vw, 80px); align-items: start; }
+    .contact h2 { font-size: clamp(40px, 5.4vw, 64px); }
+    .contact-lead { margin-top: 18px; font-size: 20px; color: #e4ecdf; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .contact-list { margin-top: 36px; display: grid; gap: 16px; }
+    .contact-list li { display: flex; align-items: center; gap: 14px; }
+    .contact-list .ic { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(245, 243, 238, .4); display: grid; place-items: center; flex-shrink: 0; }
+    .contact-list svg { width: 20px; height: 20px; }
+    .contact-list small { display: block; color: #e6eee2; font-size: 16px; }
+    .contact-list a { font-weight: 700; display: inline-block; padding-block: 8px; }
+
+    form.visit-form { background: var(--paper); color: var(--lousa); border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; box-shadow: 0 30px 60px -30px rgba(15, 30, 18, .6); }
+    .field { display: grid; gap: 6px; }
+    .field.full, .req-note { grid-column: 1 / -1; }
+    .req-note { font-size: 16px; color: var(--ink-soft); margin-bottom: -6px; }
+    label { font-size: 16px; font-weight: 700; }
+    label[for="name"]::after, label[for="phone"]::after { content: " *"; color: var(--tella); }
+    .opt { font-weight: 400; color: var(--ink-soft); }
+    input, select, textarea {
+      font: inherit; font-size: 17px; color: var(--lousa);
+      background: var(--cal); border: 1.5px solid var(--field); border-radius: 10px;
+      padding: 13px 14px; width: 100%; min-height: 50px; transition: border-color .2s, background .2s;
+    }
+    input::placeholder, textarea::placeholder { color: #5c6461; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid var(--lousa); outline-offset: 2px; border-color: var(--prado); background: #fff; box-shadow: 0 0 0 3px rgba(50, 105, 52, .22); }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--tella); box-shadow: 0 0 0 3px rgba(181, 72, 42, .2); }
+    textarea { resize: vertical; min-height: 120px; }
+    details.more { grid-column: 1 / -1; border: 0; }
+    details.more summary { font-size: 16px; color: var(--prado); justify-content: flex-start; padding: 4px 0; }
+    details.more summary::after { width: 9px; height: 9px; }
+    .more-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+    .form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    .form-foot small { color: var(--ink-soft); font-size: 16px; max-width: 290px; line-height: 1.45; }
+    .form-msg { grid-column: 1 / -1; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border-radius: 10px; font-weight: 700; }
+    .form-msg.ok, .form-msg.err { position: static; width: auto; height: auto; clip-path: none; padding: 14px 16px; }
+    .form-msg.ok { background: var(--prado-soft); color: var(--carballo); }
+    .form-msg.err { background: #f6e1d9; color: #7d2f19; }
+
+    /* ---------- Footer ---------- */
+    footer { padding: 64px 0 36px; }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+    .foot-grid p { color: var(--ink-soft); font-size: 16px; margin-top: 14px; max-width: 300px; }
+    .foot-grid h3 { margin: 0 0 14px; font: 400 19px var(--display); }
+    .foot-grid ul { display: grid; gap: 8px; font-size: 16px; color: var(--ink-soft); }
+    .foot-grid a { text-decoration: none; display: inline-block; padding-block: 8px; }
+    .foot-grid a.logo { display: flex; padding: 0; }
+    .foot-grid a:hover { color: var(--lousa); text-decoration: underline; }
+    .foot-bottom { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 16px; color: var(--ink-soft); }
+
+    .wa-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 60px; height: 60px; border-radius: 50%;
+      background: #1a7642; color: #fff; display: grid; place-items: center;
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); transition: transform .2s var(--ease-out);
+    }
+    .wa-float:hover { transform: scale(1.06); }
+    .wa-float:focus-visible { outline-color: var(--lousa); box-shadow: 0 0 0 6px #fff; }
+    .wa-float.off { opacity: 0; visibility: hidden; pointer-events: none; }
+    .wa-float { transition: transform .2s var(--ease-out), opacity .25s, visibility .25s; }
+    .wa-float svg { width: 28px; height: 28px; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .nav-links { gap: 20px; font-size: 15px; }
+    }
+    @media (min-width: 901px) and (max-width: 1080px) { .nav-cta { display: none; } }
+    @media (max-width: 520px) { .nav-cta { display: none; } }
+    .nav.open .nav-cta { display: none; }
+    @media (max-width: 400px) { .nav .nav-right { gap: 2px; } .nav .logo { font-size: 22px; gap: 8px; } .nav .logo-mark { width: 34px; height: 34px; } .nav .menu-toggle { padding: 8px 6px; } }
+    @media (max-width: 340px) { .nav .lang-switch button { min-width: 34px; padding-inline: 0; } .nav .menu-toggle { min-width: 36px; padding-inline: 4px; } .nav .nav-right { gap: 0; } .nav .logo { font-size: 20px; gap: 6px; } }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .nav.open .nav-links {
+        display: flex; flex-direction: column; gap: 0;
+        position: absolute; top: 72px; left: 0; right: 0;
+        background: var(--cal); padding: 8px var(--gutter) 20px; border-bottom: 1px solid var(--line);
+      }
+      .nav.open .nav-links a { padding: 12px 0; font-size: 18px; }
+      .nav.open .nav-links a.menu-cta { display: inline-flex; margin-top: 10px; padding: 14px 24px; color: var(--lousa); }
+      .hero-top, .way, .panel, .visit-grid, .about-grid, .faq-wrap, .contact-grid { grid-template-columns: 1fr; }
+      .land-art { border-radius: 18px; }
+      .land-art { aspect-ratio: 800 / 260; }
+      @media (max-width: 600px) { .land-art { aspect-ratio: 700 / 260; } .tractor { display: none; } }
+      .mk { transform-box: fill-box; transform-origin: center; transform: scale(1.7); }
+      .land-key { grid-template-columns: 1fr; }
+      .land-key a, .land-key a + a { padding: 14px 0; border-left: 0; }
+      .land-key a + a { border-top: 1px solid var(--line); }
+      .way-art { max-width: 520px; }
+      .notebook { position: relative; top: 0; max-width: 560px; }
+      .grant-cols { grid-template-columns: 1fr; gap: 32px; }
+      .grant, .grant:first-child { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      .nav-inner { height: 64px; }
+      .nav.open .nav-links { top: 64px; }
+      .logo { font-size: 25px; }
+      .lang-switch button { min-width: 40px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .way ul { grid-template-columns: 1fr; }
+      .way h3 { gap: 12px; }
+      form.visit-form, .more-fields { grid-template-columns: 1fr; }
+      .form-foot .btn { width: 100%; }
+      .wa-float { width: 54px; height: 54px; right: 14px; bottom: 14px; }
+      .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<noscript><p lang="gl" style="padding:16px;background:#e9b949;color:#22292b;font:700 17px/1.4 sans-serif">Esta páxina precisa JavaScript para mostrarse en galego. Escríbenos a hello@conxeito.space.</p></noscript>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Con Xeito">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f7f4ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5Z"/></svg></span>
+      Con Xeito
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main" data-i18n-aria="aria.main">
+      <a href="#que-facemos" data-i18n="nav.ways">What we do</a>
+      <a href="#sectores" data-i18n="nav.sectors">Sectors</a>
+      <a href="#visita" data-i18n="nav.visit">The visit</a>
+      <a href="#quen-somos" data-i18n="nav.about">About us</a>
+      <a href="#axudas" data-i18n="nav.grants">Grants</a>
+      <a href="#preguntas" data-i18n="nav.faq">FAQ</a>
+      <a href="#contacto" class="btn btn-main menu-cta" data-i18n="nav.cta">Book the visit</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.lang">
+        <button type="button" lang="gl" aria-label="GL, Galego" data-lang="gl" aria-pressed="true">GL</button>
+        <button type="button" lang="es" aria-label="ES, Español" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" lang="en" aria-label="EN, English" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contacto" class="btn btn-main nav-cta" data-i18n="nav.cta">Book the visit</a>
+      <button class="menu-toggle" id="menuToggle" data-i18n-aria="aria.menu" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1 data-i18n="hero.title">The countryside can lead the way <em>too</em>.</h1>
+        <div class="hero-side">
+          <p class="hero-lead" data-i18n="hero.lead">We help small businesses in rural Galicia work better with technology: less paperwork, tools made to fit, and your farm checked from your phone.</p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-main"><span data-i18n="cta.visit">Book your free first visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-line" data-contact="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span>WhatsApp</span></a>
+          </div>
+          <p class="hero-note" data-i18n="hero.note"><b>Free</b> and with no commitment, anywhere in Galicia.</p>
+        </div>
+      </div>
+
+      <div class="land" id="land">
+        <div class="land-art"><svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-aria="aria.land" aria-label="Galician countryside: a stone house, a hórreo, cows, a farm, a tractor and a van connected by technology">
+        <defs>
+          <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6d9a3"/><stop offset="1" stop-color="#f7ecd2"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="260" fill="url(#sceneSky)"/>
+        <circle cx="985" cy="70" r="38" fill="#fbe8bf"/>
+        <circle cx="985" cy="70" r="62" fill="#fbe8bf" opacity=".35"/>
+        <g stroke="#7a5a3a" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M860 52 q7 -7 14 0 q7 -7 14 0"/><path d="M905 34 q5 -5 10 0 q5 -5 10 0"/>
+        </g>
+
+        <path d="M0 150 C 200 112 400 132 600 116 S 1000 100 1200 122 V260 H0Z" fill="#c9d9a6"/>
+        <path d="M0 182 C 220 152 450 176 700 158 S 1050 150 1200 162 V260 H0Z" fill="#8fb873"/>
+
+        <!-- pines -->
+        <g transform="translate(40 108)">
+          <rect x="16" y="66" width="5" height="12" fill="#5b4a33"/><rect x="44" y="70" width="5" height="12" fill="#5b4a33"/>
+          <path d="M0 70 L18 18 L36 70Z" fill="#3e6b3f"/><path d="M28 76 L46 8 L64 76Z" fill="#2f5d3a"/>
+        </g>
+        <g transform="translate(1110 112)">
+          <rect x="16" y="62" width="5" height="12" fill="#5b4a33"/><rect x="44" y="66" width="5" height="12" fill="#5b4a33"/>
+          <path d="M0 66 L18 16 L36 66Z" fill="#2f5d3a"/><path d="M28 72 L46 4 L64 72Z" fill="#3e6b3f"/>
+        </g>
+
+        <!-- stone house -->
+        <g transform="translate(170 106)">
+          <rect x="0" y="30" width="92" height="54" fill="#e9dcc4"/>
+          <g fill="#d6c6a6"><rect x="6" y="36" width="14" height="6" rx="2"/><rect x="70" y="66" width="16" height="6" rx="2"/><rect x="26" y="72" width="10" height="5" rx="2"/><rect x="58" y="38" width="12" height="5" rx="2"/></g>
+          <rect x="68" y="4" width="10" height="20" fill="#8f4426"/>
+          <path d="M-8 32 L46 4 L100 32Z" fill="#c96f45"/>
+          <rect x="39" y="54" width="15" height="30" fill="#8f4426"/>
+          <rect x="12" y="46" width="15" height="13" fill="#e7b75f"/><rect x="66" y="46" width="15" height="13" fill="#e7b75f"/>
+        </g>
+
+        <!-- hórreo (traditional Galician granary) -->
+        <g transform="translate(320 118)">
+          <g fill="#b9b3a5"><rect x="10" y="40" width="9" height="30"/><rect x="56" y="40" width="9" height="30"/><rect x="102" y="40" width="9" height="30"/></g>
+          <g fill="#a59f90"><rect x="3" y="35" width="23" height="6" rx="1"/><rect x="49" y="35" width="23" height="6" rx="1"/><rect x="95" y="35" width="23" height="6" rx="1"/></g>
+          <rect x="0" y="9" width="121" height="27" fill="#d8cbb0"/>
+          <g stroke="#bfae8c" stroke-width="2"><path d="M12 11v23M24 11v23M36 11v23M48 11v23M60 11v23M72 11v23M84 11v23M96 11v23M108 11v23"/></g>
+          <path d="M-8 11 L60 -10 L129 11Z" fill="#c96f45"/>
+          <path d="M-2 -12 v13 M-7 -7 h10" stroke="#8f4426" stroke-width="3" stroke-linecap="round"/>
+          <path d="M123 -1 l-3 -12 h6Z" fill="#8f4426"/>
+        </g>
+
+        <!-- cows -->
+        <g transform="translate(468 150) scale(.55)"><g>
+          <path d="M2 10 q-12 4 -10 22" stroke="#f7f4ec" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="8" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="20" y="30" width="7" height="22" fill="#f7f4ec"/>
+          <rect x="50" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="62" y="30" width="7" height="22" fill="#f7f4ec"/>
+          <g fill="#2a2a2a"><rect x="8" y="49" width="7" height="4"/><rect x="20" y="49" width="7" height="4"/><rect x="50" y="49" width="7" height="4"/><rect x="62" y="49" width="7" height="4"/></g>
+          <rect x="0" y="0" width="76" height="36" rx="14" fill="#f7f4ec"/>
+          <ellipse cx="22" cy="13" rx="13" ry="9" fill="#2a2a2a"/><ellipse cx="54" cy="24" rx="10" ry="7" fill="#2a2a2a"/>
+          <ellipse cx="38" cy="37" rx="9" ry="5" fill="#f2b8a8"/>
+          <rect x="68" y="-12" width="24" height="24" rx="9" fill="#f7f4ec"/><rect x="80" y="2" width="14" height="12" rx="5" fill="#f2b8a8"/>
+          <ellipse cx="68" cy="-10" rx="6" ry="3.5" fill="#2a2a2a"/><circle cx="78" cy="-3" r="2" fill="#2a2a2a"/>
+        </g></g>
+        <g transform="translate(548 158) scale(.48)"><g>
+          <path d="M2 10 q-12 4 -10 22" stroke="#f7f4ec" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="8" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="20" y="30" width="7" height="22" fill="#f7f4ec"/>
+          <rect x="50" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="62" y="30" width="7" height="22" fill="#f7f4ec"/>
+          <g fill="#2a2a2a"><rect x="8" y="49" width="7" height="4"/><rect x="20" y="49" width="7" height="4"/><rect x="50" y="49" width="7" height="4"/><rect x="62" y="49" width="7" height="4"/></g>
+          <rect x="0" y="0" width="76" height="36" rx="14" fill="#f7f4ec"/>
+          <ellipse cx="22" cy="13" rx="13" ry="9" fill="#2a2a2a"/><ellipse cx="54" cy="24" rx="10" ry="7" fill="#2a2a2a"/>
+          <ellipse cx="38" cy="37" rx="9" ry="5" fill="#f2b8a8"/>
+          <rect x="68" y="-12" width="24" height="24" rx="9" fill="#f7f4ec"/><rect x="80" y="2" width="14" height="12" rx="5" fill="#f2b8a8"/>
+          <ellipse cx="68" cy="-10" rx="6" ry="3.5" fill="#2a2a2a"/><circle cx="78" cy="-3" r="2" fill="#2a2a2a"/>
+        </g></g>
+
+        <!-- barn and silo -->
+        <g transform="translate(640 92)">
+          <rect x="62" y="12" width="26" height="78" fill="#e9dcc4"/>
+          <path d="M62 12 a13 11 0 0 1 26 0Z" fill="#8f4426"/>
+          <rect x="0" y="42" width="62" height="48" fill="#c96f45"/>
+          <path d="M-6 44 L31 18 L68 44" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/>
+          <rect x="21" y="58" width="20" height="32" fill="#8f4426"/>
+          <path d="M21 58 L41 90 M41 58 L21 90" stroke="#f3e3c6" stroke-width="2"/>
+        </g>
+
+        <!-- polytunnel -->
+        <g transform="translate(1010 158)">
+          <path d="M0 32 A46 32 0 0 1 92 32Z" fill="#eef3e6" stroke="#c9d6bd" stroke-width="2"/>
+          <g stroke="#c9d6bd" stroke-width="2"><path d="M23 32 V9M46 32 V0M69 32 V9"/></g>
+        </g>
+
+        <!-- front field + road -->
+        <path d="M0 216 C 300 194 600 220 900 200 S 1150 204 1200 198 V260 H0Z" fill="#4f7d45"/>
+        <g stroke="#7fb069" stroke-width="4" stroke-linecap="round" opacity=".5" fill="none">
+          <path d="M0 232 C 300 212 600 236 900 216 S 1150 218 1200 214"/>
+        </g>
+        <path d="M-10 252 C 300 238 620 256 1210 238" stroke="#e2d2ad" stroke-width="12" fill="none"/>
+
+        <!-- sensor post -->
+        <g transform="translate(770 160)">
+          <rect x="-2" y="0" width="4" height="48" fill="#e9e1cf"/>
+          <rect x="-12" y="-16" width="24" height="18" rx="4" fill="#f7f4ec"/>
+          <circle cx="0" cy="-7" r="3.5" fill="#7fb069"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M-14 -24 a20 20 0 0 1 28 0" stroke="#fff8e6" stroke-width="3" opacity=".95"/>
+            <path d="M-22 -32 a32 32 0 0 1 44 0" stroke="#fff8e6" stroke-width="3" opacity=".6"/>
+          </g>
+        </g>
+
+        <!-- tractor -->
+        <g class="tractor" transform="translate(830 188)">
+          <rect x="0" y="12" width="44" height="20" rx="3" fill="#c96f45"/>
+          <rect x="30" y="0" width="18" height="16" rx="2" fill="#c96f45"/>
+          <rect x="33" y="3" width="12" height="8" rx="1" fill="#f6e3bd"/>
+          <circle cx="10" cy="34" r="10" fill="#2a2a2a"/><circle cx="42" cy="36" r="7" fill="#2a2a2a"/>
+        </g>
+
+        <!-- van on the road -->
+        <g transform="translate(930 210)"><g>
+          <rect x="0" y="0" width="70" height="30" rx="5" fill="#2f5d3a"/>
+          <path d="M70 8 h14 l12 12 v10 h-26Z" fill="#2f5d3a"/>
+          <rect x="73" y="11" width="11" height="8" rx="2" fill="#cfe3ea"/>
+          <rect x="8" y="9" width="40" height="7" rx="3" fill="#e7b75f"/>
+          <circle cx="16" cy="32" r="7.5" fill="#2a2a2a"/><circle cx="80" cy="32" r="7.5" fill="#2a2a2a"/>
+        </g></g>
+
+        <!-- "we connect it all" -->
+        <g fill="none" stroke="#fff8e6" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round" opacity=".95">
+          <path d="M216 100 Q 470 22 715 96"/>
+          <path d="M715 96 Q 760 110 770 128"/>
+          <path d="M770 128 Q 880 140 975 206"/>
+        </g>
+        <g fill="#fff8e6" stroke="#e7b75f" stroke-width="2.5">
+          <circle cx="216" cy="100" r="5"/><circle cx="715" cy="96" r="5"/><circle cx="975" cy="206" r="5"/>
+        </g>
+              <g aria-hidden="true">
+          <g class="mk"><circle class="mk-ring" cx="266" cy="84" r="20"/><circle cx="266" cy="84" r="20"/><text x="266" y="85">01</text></g>
+          <g class="mk"><circle class="mk-ring" cx="612" cy="84" r="20"/><circle cx="612" cy="84" r="20"/><text x="612" y="85">02</text></g>
+          <g class="mk"><circle class="mk-ring" cx="808" cy="112" r="20"/><circle cx="808" cy="112" r="20"/><text x="808" y="113">03</text></g>
+        </g>
+      </svg></div>
+        <nav class="land-key" aria-label="What we do" data-i18n-aria="aria.ways">
+          <a href="#way-1"><span class="num">01</span><span data-i18n="w1.t">We automate tasks</span></a>
+          <a href="#way-2"><span class="num">02</span><span data-i18n="w2.t">We build digital tools</span></a>
+          <a href="#way-3"><span class="num">03</span><span data-i18n="w3.t">We connect the physical world</span></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE WAYS -->
+  <section class="sec" id="que-facemos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="ways.title">Three ways to give you a hand.</h2>
+        <p data-i18n="ways.lead">You don't need to know about technology. Just tell us how you work, and we'll think about how to save you time.</p>
+      </div>
+
+      <div class="ways">
+        <article class="way" id="way-1">
+          <div class="way-art">
+            <svg viewBox="0 0 320 220" aria-hidden="true">
+              <rect width="320" height="220" fill="#efe6d3"/>
+              <rect x="22" y="22" width="96" height="74" rx="4" fill="#cfe0c0"/>
+              <path d="M22 78 C52 58 80 66 118 54 V96 H22Z" fill="#9fc28d"/>
+              <path d="M22 88 C60 74 90 84 118 76 V96 H22Z" fill="#7fb069"/>
+              <rect x="22" y="22" width="96" height="74" rx="4" fill="none" stroke="#b98a5a" stroke-width="5"/>
+              <path d="M70 22 V96 M22 59 H118" stroke="#b98a5a" stroke-width="3"/>
+              <rect x="0" y="164" width="320" height="56" fill="#b98a5a"/>
+              <rect x="0" y="160" width="320" height="8" fill="#a0744a"/>
+              <g transform="rotate(-6 64 140)"><rect x="34" y="118" width="62" height="40" rx="2" fill="#fffdf8" stroke="#d9d0bd"/><path d="M42 128h36M42 136h46M42 144h28" stroke="#c9c3b6" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="rotate(4 70 146)"><rect x="40" y="128" width="62" height="34" rx="2" fill="#fffdf8" stroke="#d9d0bd"/><path d="M48 138h40M48 146h30" stroke="#c9c3b6" stroke-width="3" stroke-linecap="round"/><rect x="80" y="148" width="16" height="8" rx="2" fill="#e9b949"/></g>
+              <path d="M104 132 C126 112 140 108 160 108" fill="none" stroke="#e9b949" stroke-width="3.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+              <path d="M154 101 l9 7 -9 7" fill="none" stroke="#e9b949" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g transform="rotate(-10 140 50)"><rect x="124" y="38" width="38" height="25" rx="3" fill="#fffdf8" stroke="#3d7a3f" stroke-width="2.5"/><path d="M124 40 l19 13 19 -13" fill="none" stroke="#3d7a3f" stroke-width="2.5" stroke-linejoin="round"/></g>
+              <rect x="168" y="62" width="128" height="88" rx="8" fill="#22292b"/>
+              <rect x="175" y="69" width="114" height="74" rx="3" fill="#fffdf8"/>
+              <path d="M160 150 H304 L296 162 H168Z" fill="#3a4346"/>
+              <g stroke-linecap="round">
+                <circle cx="187" cy="84" r="5" fill="#3d7a3f"/><path d="M206 84h56" stroke="#c9c3b6" stroke-width="5"/>
+                <circle cx="187" cy="102" r="5" fill="#3d7a3f"/><path d="M206 102h70" stroke="#c9c3b6" stroke-width="5"/>
+                <circle cx="187" cy="120" r="5" fill="#3d7a3f"/><path d="M206 120h44" stroke="#c9c3b6" stroke-width="5"/>
+              </g>
+              <path d="M184.5 84l2 2 3.5-4M184.5 102l2 2 3.5-4M184.5 120l2 2 3.5-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="268" y="134" width="16" height="6" rx="3" fill="#e9b949"/>
+              <path d="M128 150 h16 v12 a8 8 0 0 1 -16 0Z" fill="#fffdf8" stroke="#d9d0bd"/>
+              <path d="M144 153 a5 5 0 0 1 0 9" fill="none" stroke="#d9d0bd" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3><span class="num">01</span><span data-i18n="w1.t">We automate tasks</span></h3>
+            <p class="way-intro" data-i18n="w1.intro">Those jobs you repeat every day that eat up your evenings: we make them do themselves.</p>
+            <ul>
+              <li data-i18n="w1.1"><b>Automatic handling of invoices and documents.</b><span>They come in and get filed without you retyping them.</span></li>
+              <li data-i18n="w1.2"><b>Automated emails and orders.</b><span>Orders that arrive by email go into one list.</span></li>
+              <li data-i18n="w1.3"><b>AI assistants for enquiries and admin.</b><span>They answer the usual questions so you don't have to.</span></li>
+              <li data-i18n="w1.4"><b>Reports that write themselves.</b><span>The month's numbers, ready when you need them.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="way" id="way-2">
+          <div class="way-art">
+            <svg viewBox="0 0 320 220" aria-hidden="true">
+              <rect width="320" height="220" fill="#d9d2c3"/>
+              <g fill="#cbc3b2" stroke="#bdb4a1" stroke-width="2">
+                <rect x="-6" y="8" width="58" height="34" rx="12"/><rect x="58" y="6" width="70" height="36" rx="12"/><rect x="134" y="10" width="54" height="32" rx="12"/><rect x="194" y="4" width="72" height="38" rx="12"/><rect x="272" y="8" width="60" height="34" rx="12"/>
+                <rect x="20" y="48" width="64" height="34" rx="12"/><rect x="236" y="48" width="70" height="36" rx="12"/>
+                <rect x="-8" y="88" width="40" height="36" rx="12"/><rect x="284" y="90" width="46" height="34" rx="12"/>
+                <rect x="-4" y="130" width="40" height="34" rx="12"/><rect x="284" y="130" width="44" height="36" rx="12"/>
+              </g>
+              <rect x="0" y="176" width="320" height="44" fill="#8c6a48"/>
+              <rect x="0" y="172" width="320" height="7" fill="#6f523a"/>
+              <path d="M150 172 L136 150 H184 L170 172Z" fill="#3a4346"/>
+              <rect x="44" y="38" width="232" height="124" rx="12" fill="#22292b"/>
+              <rect x="54" y="48" width="212" height="104" rx="4" fill="#fffdf8"/>
+              <rect x="54" y="48" width="40" height="104" fill="#e2ebd7"/>
+              <g fill="#3d7a3f"><circle cx="74" cy="64" r="6"/></g>
+              <g stroke="#9fb795" stroke-width="4" stroke-linecap="round"><path d="M66 84h16M66 98h16M66 112h16M66 126h16"/></g>
+              <path d="M106 60h60" stroke="#22292b" stroke-width="5" stroke-linecap="round"/>
+              <rect x="106" y="72" width="66" height="34" rx="5" fill="#f5f3ee"/>
+              <path d="M112 98 l12 -8 10 4 12 -12 18 6" fill="none" stroke="#3d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="180" y="72" width="76" height="34" rx="5" fill="#f5f3ee"/>
+              <g fill="#e9b949"><rect x="190" y="90" width="9" height="10" rx="1"/><rect x="203" y="84" width="9" height="16" rx="1"/><rect x="216" y="80" width="9" height="20" rx="1"/><rect x="229" y="86" width="9" height="14" rx="1"/><rect x="242" y="78" width="9" height="22" rx="1"/></g>
+              <g stroke-linecap="round" stroke-width="4"><path d="M106 118h96" stroke="#c9c3b6"/><path d="M106 130h80" stroke="#c9c3b6"/><path d="M106 142h88" stroke="#c9c3b6"/></g>
+              <g fill="#3d7a3f"><circle cx="246" cy="118" r="5"/><circle cx="246" cy="130" r="5"/></g><circle cx="246" cy="142" r="5" fill="#e9b949"/>
+            </svg>
+          </div>
+          <div>
+            <h3><span class="num">02</span><span data-i18n="w2.t">We build digital tools</span></h3>
+            <p class="way-intro" data-i18n="w2.intro">Programs designed around the way you already work. Everything in one place, on your computer or your phone.</p>
+            <ul>
+              <li data-i18n="w2.1"><b>Management software made to fit.</b><span>It does what you do every day, in your own terms.</span></li>
+              <li data-i18n="w2.2"><b>In-house apps.</b><span>Small tools for your team, on a phone or a computer.</span></li>
+              <li data-i18n="w2.3"><b>Dashboards.</b><span>The whole business on one screen.</span></li>
+              <li data-i18n="w2.4"><b>Linking up the programs you already use.</b><span>What you note down in one place shows up in the others.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="way" id="way-3">
+          <div class="way-art">
+            <svg viewBox="0 0 320 220" aria-hidden="true">
+              <rect width="320" height="220" fill="#f7ecd2"/>
+              <circle cx="262" cy="44" r="22" fill="#fbe1a6"/>
+              <path d="M0 104 C70 80 140 96 200 84 C250 74 290 86 320 80 V220 H0Z" fill="#a9c79a"/>
+              <path d="M0 128 C90 112 190 124 320 110 V220 H0Z" fill="#7fb069"/>
+              <g stroke="#3d7a3f" stroke-width="5" stroke-linecap="round" opacity=".55">
+                <path d="M0 150 C100 140 200 146 320 136"/><path d="M0 172 C100 162 200 168 320 158"/><path d="M0 196 C100 186 200 192 320 182"/>
+              </g>
+              <g fill="#3d7a3f"><path d="M30 146 q6 -14 12 0Z"/><path d="M80 142 q6 -14 12 0Z"/><path d="M290 132 q6 -14 12 0Z"/><path d="M60 192 q6 -14 12 0Z"/><path d="M270 178 q6 -14 12 0Z"/></g>
+              <path d="M150 198 C190 196 230 192 300 186" fill="none" stroke="#22292b" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+              <rect x="207" y="56" width="6" height="134" fill="#8c877c"/>
+              <path d="M186 56 L232 46 L238 66 L192 76Z" fill="#2e4b63"/>
+              <path d="M198 52 l6 21 M212 49 l6 21 M224 47 l6 21 M190 65 l46 -10" stroke="#6f8ba3" stroke-width="1.5"/>
+              <rect x="194" y="104" width="32" height="28" rx="3" fill="#fffdf8" stroke="#8c877c" stroke-width="2"/>
+              <circle cx="210" cy="118" r="5" fill="#3d7a3f"/>
+              <path d="M210 104 V88" stroke="#22292b" stroke-width="2"/>
+              <g fill="none" stroke="#e9b949" stroke-width="3" stroke-linecap="round"><path d="M236 98 a14 14 0 0 1 0 20"/><path d="M244 92 a24 24 0 0 1 0 32"/></g>
+              <rect x="36" y="58" width="84" height="144" rx="14" fill="#22292b"/>
+              <rect x="43" y="68" width="70" height="124" rx="7" fill="#fffdf8"/>
+              <rect x="50" y="78" width="56" height="44" rx="8" fill="#e2ebd7"/>
+              <text x="78" y="105" text-anchor="middle" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="700" font-size="19" fill="#1d3b27">18°C</text>
+              <rect x="50" y="130" width="56" height="20" rx="6" fill="#e9b949"/>
+              <path d="M56 140h28" stroke="#22292b" stroke-width="3" stroke-linecap="round"/>
+              <g stroke="#c9c3b6" stroke-width="4" stroke-linecap="round"><path d="M52 162h48M52 174h34"/></g>
+            </svg>
+          </div>
+          <div>
+            <h3><span class="num">03</span><span data-i18n="w3.t">We connect the physical world</span></h3>
+            <p class="way-intro" data-i18n="w3.intro">Know how your field, your cold room or your milk tank is doing without having to drive out to look.</p>
+            <ul>
+              <li data-i18n="w3.1"><b>Temperature and humidity sensors.</b><span>You have the readings without going to look.</span></li>
+              <li data-i18n="w3.2"><b>Monitoring of installations.</b><span>Cold room, tank or greenhouse, within reach.</span></li>
+              <li data-i18n="w3.3"><b>Smart irrigation control.</b><span>You control the watering from your phone.</span></li>
+              <li data-i18n="w3.4"><b>Alerts and remote follow-up.</b><span>An alert on your phone when something needs attention.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="ways-close"><p class="ways-foot" data-i18n="ways.foot">We work with the tools you already use, and if you need <b>all three</b>, we bring them together in one job.</p>
+        <a href="#contacto" class="btn btn-main"><span data-i18n="cta.visit">Book your free first visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- SECTORS / USE CASES -->
+  <section class="sec sectors" id="sectores">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec.title">What we could do in your line of work.</h2>
+        <p data-i18n="sec.lead">A few examples so you can picture it. Pick yours.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Sectors" data-i18n-aria="aria.sectors">
+        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#2b4a6b"/>
+              <g fill="#f8e6b8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="50" r="1.2"/><circle cx="150" cy="22" r="1.5"/><circle cx="210" cy="40" r="1.2"/><circle cx="280" cy="26" r="1.6"/></g>
+              <circle cx="260" cy="55" r="18" fill="#f8e6b8"/>
+              <path d="M0 140 C 90 110 220 130 320 110 V200 H0Z" fill="#2f5d3a"/>
+              <g transform="translate(110 78)">
+                <path d="M0 40 L50 6 L100 40 V100 H0Z" fill="#e9dcc4"/>
+                <path d="M-6 42 L50 2 L106 42" stroke="#8f4426" stroke-width="8" fill="none" stroke-linejoin="round"/>
+                <rect x="40" y="62" width="20" height="38" fill="#8f4426"/>
+                <rect x="14" y="52" width="16" height="16" fill="#f3c25f"/>
+                <rect x="70" y="52" width="16" height="16" fill="#f3c25f"/>
+                <rect x="76" y="0" width="10" height="22" fill="#8f4426"/>
+              </g>
+            </svg></span><span data-i18n="s1.t">Rural tourism</span></button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#f1e4c8"/>
+              <rect y="140" width="320" height="60" fill="#c9a77a"/>
+              <g transform="translate(40 70)">
+                <path d="M0 10 h70 l-8 64 h-54Z" fill="#8f6a44"/>
+                <circle cx="18" cy="8" r="14" fill="#c96f45"/><circle cx="40" cy="4" r="15" fill="#d9483b"/><circle cx="58" cy="10" r="12" fill="#c96f45"/>
+                <path d="M40 -10 q4 -8 10 -6" stroke="#4f7d45" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(150 50)">
+                <rect x="0" y="20" width="36" height="72" rx="6" fill="#4f7d45"/><rect x="8" y="0" width="20" height="22" rx="3" fill="#2f5d3a"/>
+                <rect x="6" y="44" width="24" height="26" rx="3" fill="#f1e4c8"/>
+              </g>
+              <g transform="translate(210 74)">
+                <rect x="0" y="0" width="70" height="68" rx="8" fill="#e7b75f"/><rect x="10" y="-12" width="50" height="14" rx="6" fill="#c9a77a"/>
+                <rect x="12" y="22" width="46" height="24" rx="4" fill="#fff8e6"/>
+              </g>
+            </svg></span><span data-i18n="s2.t">Food producers</span></button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#d6e6ea"/>
+              <circle cx="62" cy="48" r="22" fill="#f8e6b8"/>
+              <path d="M0 118 C 90 92 210 110 320 92 V200 H0Z" fill="#9cbf7a"/>
+              <g transform="translate(236 46)">
+                <rect x="0" y="16" width="30" height="72" fill="#e9dcc4"/>
+                <path d="M0 16 a15 13 0 0 1 30 0Z" fill="#8f4426"/>
+                <rect x="-44" y="44" width="44" height="44" fill="#c96f45"/>
+                <path d="M-48 46 L-22 26 L4 46" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/>
+                <rect x="-30" y="60" width="16" height="28" fill="#8f4426"/>
+              </g>
+              <path d="M0 150 C 110 124 220 142 320 126 V200 H0Z" fill="#4f7d45"/>
+              <g transform="translate(78 112)">
+                <path d="M2 10 q-12 4 -10 22" stroke="#f7f4ec" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="8" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="20" y="30" width="7" height="22" fill="#f7f4ec"/>
+                <rect x="50" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="62" y="30" width="7" height="22" fill="#f7f4ec"/>
+                <g fill="#2a2a2a"><rect x="8" y="49" width="7" height="4"/><rect x="20" y="49" width="7" height="4"/><rect x="50" y="49" width="7" height="4"/><rect x="62" y="49" width="7" height="4"/></g>
+                <rect x="0" y="0" width="76" height="36" rx="14" fill="#f7f4ec"/>
+                <ellipse cx="22" cy="13" rx="13" ry="9" fill="#2a2a2a"/>
+                <ellipse cx="54" cy="24" rx="10" ry="7" fill="#2a2a2a"/>
+                <ellipse cx="38" cy="37" rx="9" ry="5" fill="#f2b8a8"/>
+                <rect x="68" y="-12" width="24" height="24" rx="9" fill="#f7f4ec"/>
+                <rect x="80" y="2" width="14" height="12" rx="5" fill="#f2b8a8"/>
+                <ellipse cx="68" cy="-10" rx="6" ry="3.5" fill="#2a2a2a"/>
+                <circle cx="78" cy="-3" r="2" fill="#2a2a2a"/>
+              </g>
+              <g transform="translate(190 124)">
+                <rect x="0" y="10" width="26" height="36" rx="5" fill="#cfd6da"/>
+                <rect x="6" y="0" width="14" height="12" rx="3" fill="#b4bec4"/>
+                <rect x="4" y="22" width="18" height="4" rx="2" fill="#b4bec4"/>
+              </g>
+            </svg></span><span data-i18n="s3.t">Dairy farms</span></button>
+        <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#e9c27a"/>
+              <circle cx="250" cy="60" r="28" fill="#f8e6b8"/>
+              <path d="M0 120 C 80 95 200 110 320 90 V200 H0Z" fill="#7fb069"/>
+              <path d="M0 150 C 100 120 220 140 320 120 V200 H0Z" fill="#4f7d45"/>
+              <g stroke="#9cc47f" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M0 170 C 100 140 220 160 320 140"/><path d="M0 190 C 100 160 220 180 320 160"/></g>
+              <g transform="translate(70 92)"><rect x="0" y="12" width="44" height="20" rx="3" fill="#c96f45"/><rect x="30" y="0" width="18" height="16" rx="2" fill="#c96f45"/><circle cx="10" cy="34" r="9" fill="#2a2a2a"/><circle cx="40" cy="34" r="6" fill="#2a2a2a"/></g>
+            </svg></span><span data-i18n="s4.t">Farms &amp; agriculture</span></button>
+        <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#efd9b0"/>
+              <circle cx="268" cy="46" r="22" fill="#f8e6b8"/>
+              <rect y="150" width="320" height="50" fill="#b9a07a"/>
+              <g transform="translate(36 62)">
+                <rect x="0" y="22" width="124" height="66" fill="#e9dcc4"/>
+                <path d="M-6 24 L62 -6 L130 24" stroke="#8f4426" stroke-width="8" fill="none" stroke-linejoin="round"/>
+                <rect x="34" y="42" width="56" height="46" fill="#4d5a4f"/>
+                <g stroke="#6f7c71" stroke-width="3"><path d="M34 54h56M34 66h56M34 78h56"/></g>
+              </g>
+              <g transform="translate(178 106)">
+                <rect x="0" y="0" width="82" height="38" rx="6" fill="#2f5d3a"/>
+                <path d="M82 10 h16 l14 14 v14 h-30Z" fill="#2f5d3a"/>
+                <rect x="86" y="13" width="13" height="10" rx="2" fill="#cfe3ea"/>
+                <rect x="10" y="12" width="48" height="8" rx="3" fill="#e7b75f"/>
+                <circle cx="20" cy="40" r="9" fill="#2a2a2a"/><circle cx="92" cy="40" r="9" fill="#2a2a2a"/>
+              </g>
+            </svg></span><span data-i18n="s5.t">Workshops &amp; services</span></button>
+        <button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1"><span class="tab-thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#f3c886"/>
+              <path d="M0 130 C 90 100 220 120 320 100 V200 H0Z" fill="#7fb069"/>
+              <path d="M0 162 C 110 136 220 150 320 138 V200 H0Z" fill="#4f7d45"/>
+              <path d="M70 84 Q 160 22 250 86" stroke="#fff8e6" stroke-width="3" stroke-dasharray="4 9" fill="none" stroke-linecap="round"/>
+              <g transform="translate(40 92)"><rect y="20" width="58" height="44" fill="#e9dcc4"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="38" width="14" height="26" fill="#8f4426"/></g>
+              <g transform="translate(131 80)"><rect y="20" width="58" height="50" fill="#c96f45"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="44" width="14" height="26" fill="#8f4426"/><rect x="8" y="30" width="10" height="10" fill="#f3c25f"/><rect x="40" y="30" width="10" height="10" fill="#f3c25f"/></g>
+              <g transform="translate(222 94)"><rect y="20" width="58" height="44" fill="#e9dcc4"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="38" width="14" height="26" fill="#8f4426"/></g>
+            </svg></span><span data-i18n="s6.t">Cooperatives &amp; associations</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#2b4a6b"/>
+              <g fill="#f8e6b8"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="50" r="1.2"/><circle cx="150" cy="22" r="1.5"/><circle cx="210" cy="40" r="1.2"/><circle cx="280" cy="26" r="1.6"/></g>
+              <circle cx="260" cy="55" r="18" fill="#f8e6b8"/>
+              <path d="M0 140 C 90 110 220 130 320 110 V200 H0Z" fill="#2f5d3a"/>
+              <g transform="translate(110 78)">
+                <path d="M0 40 L50 6 L100 40 V100 H0Z" fill="#e9dcc4"/>
+                <path d="M-6 42 L50 2 L106 42" stroke="#8f4426" stroke-width="8" fill="none" stroke-linejoin="round"/>
+                <rect x="40" y="62" width="20" height="38" fill="#8f4426"/>
+                <rect x="14" y="52" width="16" height="16" fill="#f3c25f"/>
+                <rect x="70" y="52" width="16" height="16" fill="#f3c25f"/>
+                <rect x="76" y="0" width="10" height="22" fill="#8f4426"/>
+              </g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s1.t">Rural tourism</h3>
+          <p class="panel-lead" data-i18n="s1.d">Rural tourism houses, hostels and holiday flats.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c1.1.t">The usual questions, answered</h4><p data-i18n="c1.1.p">An assistant answers WhatsApp questions about times, check-in or directions, at night too and in other languages.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c1.2.t">Direct bookings, no commission</h4><p data-i18n="c1.2.p">Calendar and bookings on your own website, in step with the platforms you already use.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c1.3.t">A warm house before guests arrive</h4><p data-i18n="c1.3.p">Heating and hot water from your phone, and an alert if there's a leak or a door left open.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#f1e4c8"/>
+              <rect y="140" width="320" height="60" fill="#c9a77a"/>
+              <g transform="translate(40 70)">
+                <path d="M0 10 h70 l-8 64 h-54Z" fill="#8f6a44"/>
+                <circle cx="18" cy="8" r="14" fill="#c96f45"/><circle cx="40" cy="4" r="15" fill="#d9483b"/><circle cx="58" cy="10" r="12" fill="#c96f45"/>
+                <path d="M40 -10 q4 -8 10 -6" stroke="#4f7d45" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(150 50)">
+                <rect x="0" y="20" width="36" height="72" rx="6" fill="#4f7d45"/><rect x="8" y="0" width="20" height="22" rx="3" fill="#2f5d3a"/>
+                <rect x="6" y="44" width="24" height="26" rx="3" fill="#f1e4c8"/>
+              </g>
+              <g transform="translate(210 74)">
+                <rect x="0" y="0" width="70" height="68" rx="8" fill="#e7b75f"/><rect x="10" y="-12" width="50" height="14" rx="6" fill="#c9a77a"/>
+                <rect x="12" y="22" width="46" height="24" rx="4" fill="#fff8e6"/>
+              </g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s2.t">Food producers</h3>
+          <p class="panel-lead" data-i18n="s2.d">Cheese dairies, canneries, wineries, market gardens and workshops.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c2.1.t">Orders that sort themselves</h4><p data-i18n="c2.1.p">Orders arriving by WhatsApp, phone or email go into one list and the invoice comes out ready.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c2.2.t">Your online shop</h4><p data-i18n="c2.2.p">Sell directly to your customers, with stock and shipping managed in one place.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c2.3.t">The cold room, watched</h4><p data-i18n="c2.3.p">Sensors keep the temperature log for traceability and warn you if anything goes out of range.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#d6e6ea"/>
+              <circle cx="62" cy="48" r="22" fill="#f8e6b8"/>
+              <path d="M0 118 C 90 92 210 110 320 92 V200 H0Z" fill="#9cbf7a"/>
+              <g transform="translate(236 46)">
+                <rect x="0" y="16" width="30" height="72" fill="#e9dcc4"/>
+                <path d="M0 16 a15 13 0 0 1 30 0Z" fill="#8f4426"/>
+                <rect x="-44" y="44" width="44" height="44" fill="#c96f45"/>
+                <path d="M-48 46 L-22 26 L4 46" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/>
+                <rect x="-30" y="60" width="16" height="28" fill="#8f4426"/>
+              </g>
+              <path d="M0 150 C 110 124 220 142 320 126 V200 H0Z" fill="#4f7d45"/>
+              <g transform="translate(78 112)">
+                <path d="M2 10 q-12 4 -10 22" stroke="#f7f4ec" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="8" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="20" y="30" width="7" height="22" fill="#f7f4ec"/>
+                <rect x="50" y="30" width="7" height="22" fill="#f7f4ec"/><rect x="62" y="30" width="7" height="22" fill="#f7f4ec"/>
+                <g fill="#2a2a2a"><rect x="8" y="49" width="7" height="4"/><rect x="20" y="49" width="7" height="4"/><rect x="50" y="49" width="7" height="4"/><rect x="62" y="49" width="7" height="4"/></g>
+                <rect x="0" y="0" width="76" height="36" rx="14" fill="#f7f4ec"/>
+                <ellipse cx="22" cy="13" rx="13" ry="9" fill="#2a2a2a"/>
+                <ellipse cx="54" cy="24" rx="10" ry="7" fill="#2a2a2a"/>
+                <ellipse cx="38" cy="37" rx="9" ry="5" fill="#f2b8a8"/>
+                <rect x="68" y="-12" width="24" height="24" rx="9" fill="#f7f4ec"/>
+                <rect x="80" y="2" width="14" height="12" rx="5" fill="#f2b8a8"/>
+                <ellipse cx="68" cy="-10" rx="6" ry="3.5" fill="#2a2a2a"/>
+                <circle cx="78" cy="-3" r="2" fill="#2a2a2a"/>
+              </g>
+              <g transform="translate(190 124)">
+                <rect x="0" y="10" width="26" height="36" rx="5" fill="#cfd6da"/>
+                <rect x="6" y="0" width="14" height="12" rx="3" fill="#b4bec4"/>
+                <rect x="4" y="22" width="18" height="4" rx="2" fill="#b4bec4"/>
+              </g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s3.t">Dairy farms</h3>
+          <p class="panel-lead" data-i18n="s3.d">Dairy farms of any size.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c3.1.t">Milk paperwork without a pen</h4><p data-i18n="c3.1.p">Lab results and tank data collected and organised automatically, ready for the cooperative or an inspection.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c3.2.t">The whole farm on one screen</h4><p data-i18n="c3.2.p">Milkings, litres, treatments and calvings in one place, on your phone too.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c3.3.t">The tank, checked from afar</h4><p data-i18n="c3.3.p">Tank temperature and level, with an alert on your phone if something isn't right.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#e9c27a"/>
+              <circle cx="250" cy="60" r="28" fill="#f8e6b8"/>
+              <path d="M0 120 C 80 95 200 110 320 90 V200 H0Z" fill="#7fb069"/>
+              <path d="M0 150 C 100 120 220 140 320 120 V200 H0Z" fill="#4f7d45"/>
+              <g stroke="#9cc47f" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M0 170 C 100 140 220 160 320 140"/><path d="M0 190 C 100 160 220 180 320 160"/></g>
+              <g transform="translate(70 92)"><rect x="0" y="12" width="44" height="20" rx="3" fill="#c96f45"/><rect x="30" y="0" width="18" height="16" rx="2" fill="#c96f45"/><circle cx="10" cy="34" r="9" fill="#2a2a2a"/><circle cx="40" cy="34" r="6" fill="#2a2a2a"/></g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s4.t">Farms &amp; agriculture</h3>
+          <p class="panel-lead" data-i18n="s4.d">Livestock holdings, vineyards, market gardens and crops.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c4.1.t">Field records kept up to date</h4><p data-i18n="c4.1.p">Treatments, harvests and mandatory records filled in from what you already note down.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c4.2.t">The whole holding at a glance</h4><p data-i18n="c4.2.p">Plots, crops, animals and pending jobs on a simple map.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c4.3.t">Smart irrigation</h4><p data-i18n="c4.3.p">Moisture sensors that water when it's needed and save trips to the field just to look.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#efd9b0"/>
+              <circle cx="268" cy="46" r="22" fill="#f8e6b8"/>
+              <rect y="150" width="320" height="50" fill="#b9a07a"/>
+              <g transform="translate(36 62)">
+                <rect x="0" y="22" width="124" height="66" fill="#e9dcc4"/>
+                <path d="M-6 24 L62 -6 L130 24" stroke="#8f4426" stroke-width="8" fill="none" stroke-linejoin="round"/>
+                <rect x="34" y="42" width="56" height="46" fill="#4d5a4f"/>
+                <g stroke="#6f7c71" stroke-width="3"><path d="M34 54h56M34 66h56M34 78h56"/></g>
+              </g>
+              <g transform="translate(178 106)">
+                <rect x="0" y="0" width="82" height="38" rx="6" fill="#2f5d3a"/>
+                <path d="M82 10 h16 l14 14 v14 h-30Z" fill="#2f5d3a"/>
+                <rect x="86" y="13" width="13" height="10" rx="2" fill="#cfe3ea"/>
+                <rect x="10" y="12" width="48" height="8" rx="3" fill="#e7b75f"/>
+                <circle cx="20" cy="40" r="9" fill="#2a2a2a"/><circle cx="92" cy="40" r="9" fill="#2a2a2a"/>
+              </g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s5.t">Workshops &amp; services</h3>
+          <p class="panel-lead" data-i18n="s5.d">Workshops, installers, carpenters and services.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c5.1.t">Quotes in minutes</h4><p data-i18n="c5.1.p">Quotes and invoices from templates, with nothing to copy out by hand.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c5.2.t">Job sheets on your phone</h4><p data-i18n="c5.2.p">Hours, materials and photos logged on the spot, and you see them back at the office.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c5.3.t">Maintenance that flags itself</h4><p data-i18n="c5.3.p">The equipment you install tells you when it needs servicing, before it breaks down.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0" hidden>
+        <div>
+          <div class="panel-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="#f3c886"/>
+              <path d="M0 130 C 90 100 220 120 320 100 V200 H0Z" fill="#7fb069"/>
+              <path d="M0 162 C 110 136 220 150 320 138 V200 H0Z" fill="#4f7d45"/>
+              <path d="M70 84 Q 160 22 250 86" stroke="#fff8e6" stroke-width="3" stroke-dasharray="4 9" fill="none" stroke-linecap="round"/>
+              <g transform="translate(40 92)"><rect y="20" width="58" height="44" fill="#e9dcc4"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="38" width="14" height="26" fill="#8f4426"/></g>
+              <g transform="translate(131 80)"><rect y="20" width="58" height="50" fill="#c96f45"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="44" width="14" height="26" fill="#8f4426"/><rect x="8" y="30" width="10" height="10" fill="#f3c25f"/><rect x="40" y="30" width="10" height="10" fill="#f3c25f"/></g>
+              <g transform="translate(222 94)"><rect y="20" width="58" height="44" fill="#e9dcc4"/><path d="M-4 22 L29 0 L62 22" stroke="#8f4426" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="22" y="38" width="14" height="26" fill="#8f4426"/></g>
+            </svg></div>
+          <h3 class="sector-name" data-i18n="s6.t">Cooperatives &amp; associations</h3>
+          <p class="panel-lead" data-i18n="s6.d">Farming cooperatives, associations and common woodland communities.</p>
+        </div>
+        <ul class="cases">
+            <li><span class="num">01</span><div><h4 data-i18n="c6.1.t">Keeping members informed</h4><p data-i18n="c6.1.p">Notices, meetings and documents reach each member through the channel they use.</p><span class="case-line" data-i18n="line.1">We automate tasks</span></div></li>
+            <li><span class="num">02</span><div><h4 data-i18n="c6.2.t">Members and deliveries in one place</h4><p data-i18n="c6.2.p">One shared record of members, fees and produce deliveries, with no loose spreadsheets.</p><span class="case-line" data-i18n="line.2">We build digital tools</span></div></li>
+            <li><span class="num">03</span><div><h4 data-i18n="c6.3.t">Shared field data</h4><p data-i18n="c6.3.p">Shared weather stations and sensors that give every member useful information.</p><span class="case-line" data-i18n="line.3">We connect the physical world</span></div></li>
+        </ul>
+      </div>
+
+      <div class="sectors-foot">
+        <p data-i18n="sec.foot">If your case isn't here, tell us about it during the visit.</p>
+        <a href="#contacto" class="btn btn-main"><span data-i18n="cta.visit">Book your free first visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE VISIT -->
+  <section class="sec visit" id="visita">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 data-i18n="visit.title">First, we come and see you.</h2>
+        <p class="visit-lead" data-i18n="visit.lead">The <b>first visit is free</b> and with no commitment. We come to your business, see how you work and tell you what we think could be digitalised. If you're not sure what to improve, we explore it together.</p>
+        <ol class="steps">
+          <li><div><h3 data-i18n="st1.t">We visit you</h3><p data-i18n="st1.p">45–60 minutes at your business, at no cost. You show us your day-to-day; we listen.</p></div></li>
+          <li><div><h3 data-i18n="st2.t">We tell you what we see</h3><p data-i18n="st2.p">Up to three improvements, ranked, each with an approximate cost and the grants that could cover part of it.</p></div></li>
+          <li><div><h3 data-i18n="st3.t">We start small</h3><p data-i18n="st3.p">We begin with the most useful improvement, test it with you and only then build on it.</p></div></li>
+          <li><div><h3 data-i18n="st4.t">We stay by your side</h3><p data-i18n="st4.p">We teach you how to use it, without jargon, and stay available for support and improvements.</p></div></li>
+        </ol>
+        <div class="visit-cta">
+          <a href="#contacto" class="btn btn-main"><span data-i18n="cta.visit">Book your free first visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" data-contact="tel" href="tel:+34600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span data-i18n="btn.call">Call us</span></a>
+        </div>
+      </div>
+
+      <aside class="notebook" aria-label="Example of visit notes" data-i18n-aria="aria.notes">
+        <p class="nb-title" data-i18n="nb.title">Family cheese dairy</p>
+        <p class="nb-sub" data-i18n="nb.sub">Illustrative example · 3 people · cows and their own cheese shop</p>
+        <p class="nb-h" data-i18n="nb.seen">What we saw</p>
+        <p class="nb-row"><span class="arrow" aria-hidden="true"></span><span data-i18n="nb.s1">Orders come by WhatsApp and phone and go into a notebook.</span></p>
+        <p class="nb-row"><span class="arrow" aria-hidden="true"></span><span data-i18n="nb.s2">They check the cold room twice a day.</span></p>
+        <p class="nb-row"><span class="arrow" aria-hidden="true"></span><span data-i18n="nb.s3">Invoices typed one by one in Word.</span></p>
+        <p class="nb-h" data-i18n="nb.prop">What we'd suggest</p>
+        <p class="nb-row nb-prop"><span data-i18n="nb.p1">Orders that land in a list by themselves, invoice included.</span><span class="nb-pill" data-i18n="line.1">We automate tasks</span></p>
+        <p class="nb-row nb-prop"><span data-i18n="nb.p2">Cold-room sensor with an alert on the phone.</span><span class="nb-pill" data-i18n="line.3">We connect the physical world</span></p>
+        <p class="nb-foot"><span data-i18n="nb.foot">With an approximate cost for each one and the grants worth checking.</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec about" id="quen-somos">
+    <div class="wrap about-grid">
+      <div class="sec-head">
+        <h2 data-i18n="about.title">We're Mikel and Bruno.</h2>
+        <p data-i18n="about.p1">We listen to small rural businesses, get to know how they work and build tailor-made digital solutions, from a website to an AI automation or a connected device.</p>
+        <p data-i18n="about.p2">We work in Galicia, close to the businesses we help, because technology should fit the countryside.</p>
+        <span class="about-area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="about.area">Galicia, in person and remote</span></span>
+      </div>
+      <div class="team">
+      <article class="founder">
+        <div class="founder-head">
+          <div class="founder-photo" aria-hidden="true">MO</div>
+          <div>
+            <b class="founder-name">Mikel Ocerin</b>
+            <small data-i18n="team.role">Civil engineer (Ingeniero de Caminos) · Software engineer</small>
+          </div>
+        </div>
+        <p data-i18n="team.bio">I'm a civil engineer (Ingeniero de Caminos, Canales y Puertos) and a software engineer. Civil engineering taught me how infrastructure, water and land really work; software taught me how to turn everyday work into a tool that makes it easier. With Con Xeito I bring both together for rural businesses in Galicia.</p>
+        <a class="founder-li ext" href="https://www.linkedin.com/in/mikel-ocerin/" target="_blank" rel="noopener">LinkedIn</a>
+      </article>
+      <article class="founder">
+        <div class="founder-head">
+          <div class="founder-photo" aria-hidden="true">BC</div>
+          <div>
+            <b class="founder-name">Bruno Cabado</b>
+            <small data-i18n="team2.role">AI engineer · PhD · Gaiteiro (Galician bagpipe player)</small>
+          </div>
+        </div>
+        <p data-i18n="team2.bio">I'm an artificial intelligence engineer with a PhD. I grew up in the countryside, at my parents' house and in the village where I spent much of my childhood, and I play the Galician bagpipe, the gaita. My love of traditional music led me to build Tradisong, a website for discovering and practising traditional Galician music, and even an electronic gaita. With Con Xeito I put technology to work for the people I grew up among.</p>
+        <a class="founder-li ext" href="https://www.linkedin.com/in/brunocabado/" target="_blank" rel="noopener">LinkedIn</a>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRANTS -->
+  <section class="sec grants" id="axudas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="gr.title">Public funding for rural digitalisation.</h2>
+        <p data-i18n="gr.lead">Public grants can pay for part of it. During the visit we tell you which ones apply to you and help you prepare them.</p>
+      </div>
+      <details class="programs">
+        <summary data-i18n="gr.more">See the programmes</summary>
+      <div class="grant-cols">
+        <article class="grant">
+          <h3><span class="grant-flag">EU</span><span data-i18n="gr.eu.t">European Union</span></h3>
+          <ul>
+            <li data-i18n="gr.eu.1"><b>Common Agricultural Policy (CAP) 2023–2027, with EAFRD/FEADER funds:</b> co-finances investment in farms, agri-food processing and rural development.</li>
+            <li data-i18n="gr.eu.2"><b>Innovation operational groups (EIP-AGRI):</b> innovation projects where farmers and technologists solve a real need together.</li>
+          </ul>
+          <div class="grant-links">
+            <a class="ext" href="https://agriculture.ec.europa.eu/common-agricultural-policy_en" target="_blank" rel="noopener" data-i18n="gr.eu.link">EU agriculture portal</a>
+          </div>
+        </article>
+        <article class="grant">
+          <h3><span class="grant-flag">GAL</span><span>Xunta de Galicia</span></h3>
+          <ul>
+            <li data-i18n="gr.gal.0"><b>IGAPE:</b> aid for the digital transformation of SMEs and the self-employed, co-financed by ERDF.</li>
+            <li data-i18n="gr.gal.1"><b>Consellería do Medio Rural:</b> aid for farm modernisation, precision-farming machinery and young farmers, co-financed by EAFRD.</li>
+            <li data-i18n="gr.gal.2"><b>LEADER, through AGADER and your local Rural Development Group (GDR):</b> supports, among others, intangible investments to digitalise production.</li>
+          </ul>
+          <div class="grant-links">
+            <a class="ext" href="https://www.igape.gal" target="_blank" rel="noopener">IGAPE</a>
+            <a class="ext" href="https://mediorural.xunta.gal" target="_blank" rel="noopener">Medio Rural</a>
+            <a class="ext" href="https://agader.xunta.gal" target="_blank" rel="noopener">AGADER</a>
+          </div>
+        </article>
+        <article class="grant">
+          <h3><span class="grant-flag">ES</span><span data-i18n="gr.es.t">Government of Spain</span></h3>
+          <ul>
+            <li data-i18n="gr.es.1"><b>Kit Digital (Red.es, NextGenerationEU):</b> digitalisation vouchers for SMEs and the self-employed, while calls remain open.</li>
+            <li data-i18n="gr.es.2"><b>Acelera pyme offices</b> and the Ministry of Agriculture's digitalisation strategy for the agri-food sector and rural areas.</li>
+          </ul>
+          <div class="grant-links">
+            <a class="ext" href="https://www.acelerapyme.gob.es" target="_blank" rel="noopener">Acelera pyme</a>
+            <a class="ext" href="https://www.red.es" target="_blank" rel="noopener">Red.es</a>
+          </div>
+        </article>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="preguntas">
+    <div class="wrap faq-wrap">
+      <div class="sec-head">
+        <h2 data-i18n="faq.title">Frequently asked questions.</h2>
+        <p data-i18n="faq.lead">Don't see yours? <a href="#contacto">Ask us directly.</a></p>
+      </div>
+      <div>
+        <details open>
+          <summary data-i18n="faq1.q">I'm not good with technology. Is this for me?</summary>
+          <p data-i18n="faq1.a">Absolutely. That's exactly who we work for. We design everything to be simple, train you step by step and stay available whenever you need help.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq6.q">I don't know what I could improve. Is the visit still worth it?</summary>
+          <p data-i18n="faq6.a">Yes, that's what it's for. You show us how you work and we point out what we think could be made easier. It's free and you don't have to commit to anything.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2.q">How much does it cost?</summary>
+          <p data-i18n="faq2.a">It depends on what you need. The first visit is free and you'll get an approximate cost for each proposal before deciding anything. We always start with a small pilot, and grants can often cover part of the cost.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq7.q">Can you help me apply for grants?</summary>
+          <p data-i18n="faq7.a">Yes. We help you find the right call, shape the project to fit it and prepare the technical documentation and quotes. The application itself is filed by you or your adviser, gestoría or cooperative, and we work alongside them.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3.q">What if my internet connection is poor?</summary>
+          <p data-i18n="faq3.a">We choose tools that work offline or with low bandwidth, and can advise on rural connectivity: low-power sensors that reach far without wifi, or satellite.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4.q">Do I need to change the tools I already use?</summary>
+          <p data-i18n="faq4.a">No. We connect to what you already have (WhatsApp, Excel, your booking platform or accounting software) and only add what's missing.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5.q">Is my data safe?</summary>
+          <p data-i18n="faq5.a">Yes. Your data belongs to you. We only use it to contact you about the visit, and we never sell it or use it for anything else.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="contacto">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 data-i18n="ct.title">Book your first visit.</h2>
+        <p class="contact-lead" data-i18n="ct.lead">Leave us your name and phone number. We'll call you within 24 hours to arrange a day. The visit is free.</p>
+        <div class="contact-actions">
+          <a class="btn btn-light" data-contact="tel" href="tel:+34600000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span data-i18n="btn.call">Call us</span></a>
+          <a class="btn btn-wa" data-contact="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span>WhatsApp</span></a>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <div><small data-i18n="f.email">Email</small><a data-contact="mail" href="mailto:hello@conxeito.space">hello@conxeito.space</a></div>
+          </li>
+          <li>
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><small data-i18n="ct.where">Where we work</small><span data-i18n="ct.whereVal">Galicia, in person and remote</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Web3Forms endpoint; set action="#" to disable sending while testing -->
+      <form class="visit-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="8211d5cf-8a09-441b-bdb4-ddf449112a30" />
+        <input type="hidden" name="subject" value="Nova solicitude de visita desde conxeito.space" />
+        <input type="hidden" name="from_name" value="Con Xeito web" />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" />
+        <input type="hidden" name="language" id="formLang" value="gl" />
+        <p class="req-note full" data-i18n="f.req">* Required</p>
+        <div class="field">
+          <label for="name" data-i18n="f.name">Name</label>
+          <input id="name" aria-describedby="formMsg" name="name" type="text" autocomplete="name" placeholder="Your name" data-i18n-ph="f.namePh" required />
+        </div>
+        <div class="field">
+          <label for="phone" data-i18n="f.phone">Phone or WhatsApp</label>
+          <input id="phone" aria-describedby="formMsg" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+34 ..." required />
+        </div>
+        <div class="field full">
+          <label for="message"><span data-i18n="f.msg">What would you like to improve?</span> <span class="opt" data-i18n="f.msgOpt">(If you're not sure, that's fine too)</span></label>
+          <textarea id="message" name="message" placeholder="E.g. I'd like to stop copying orders by hand..." data-i18n-ph="f.msgPh"></textarea>
+        </div>
+        <details class="more">
+          <summary data-i18n="f.more">Add more details (optional)</summary>
+          <div class="more-fields">
+            <div class="field">
+              <label for="business" data-i18n="f.business">Business name</label>
+              <input id="business" name="business" type="text" placeholder="Farm, rural house..." data-i18n-ph="f.businessPh" />
+            </div>
+            <div class="field">
+              <label for="sector" data-i18n="f.sector">Type of business</label>
+              <select id="sector" name="sector">
+                <option value="" data-i18n="f.select">Select one...</option>
+                <option value="Rural tourism" data-i18n="s1.t">Rural tourism</option>
+                <option value="Food producer" data-i18n="s2.t">Food producers</option>
+                <option value="Dairy farm" data-i18n="s3.t">Dairy farms</option>
+                <option value="Farm / agriculture" data-i18n="s4.t">Farms &amp; agriculture</option>
+                <option value="Workshop / installer / services" data-i18n="s5.t">Workshops &amp; services</option>
+                <option value="Cooperative / association" data-i18n="s6.t">Cooperatives &amp; associations</option>
+                <option value="Other" data-i18n="f.other">Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="email" data-i18n="f.email">Email</label>
+              <input id="email" aria-describedby="formMsg" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-ph="f.emailPh" />
+            </div>
+          </div>
+        </details>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite" tabindex="-1"></div>
+        <div class="form-foot">
+          <small data-i18n="f.privacy">By sending this form you agree to be contacted about your request. We don't use your data for anything else. <a href="legal.html#privacidade">Privacy policy</a></small>
+          <button type="submit" class="btn btn-main"><span data-i18n="f.send">Book the visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f7f4ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5Z"/></svg></span>Con Xeito</a>
+        <p data-i18n="ft.about">Useful technology for real businesses in rural Galicia. The first visit is on us.</p>
+      </div>
+      <div>
+        <h3 data-i18n="nav.ways">What we do</h3>
+        <ul>
+          <li><a href="#way-1" data-i18n="w1.t">We automate tasks</a></li>
+          <li><a href="#way-2" data-i18n="w2.t">We build digital tools</a></li>
+          <li><a href="#way-3" data-i18n="w3.t">We connect the physical world</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="ft.company">Company</h3>
+        <ul>
+          <li><a href="#visita" data-i18n="nav.visit">The visit</a></li>
+          <li><a href="#quen-somos" data-i18n="nav.about">About us</a></li>
+          <li><a href="#axudas" data-i18n="nav.grants">Grants</a></li>
+          <li><a href="#preguntas" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="legal.html#privacidade" data-i18n="ft.privacy">Privacy policy</a></li>
+          <li><a href="legal.html#cookies">Cookies</a></li>
+          <li><a href="legal.html#aviso-legal" data-i18n="ft.legal">Legal notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Con Xeito. <span data-i18n="ft.rights">All rights reserved.</span></span>
+      <span data-i18n="ft.made">Made with care for the countryside</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-contact="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+
+<script>
+  document.documentElement.classList.add("js");
+
+  // ---------- Contact details ----------
+  // Single place to edit: applied to every Call / WhatsApp / email link on the page.
+  // Before going live: replace the placeholder phone and confirm the mailbox exists.
+  const CONTACT = {
+    phone: "+34600000000",
+    whatsapp: "34600000000",
+    email: "hello@conxeito.space"
+  };
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Nav border on scroll + mobile menu
+  const nav = document.getElementById("nav");
+  const menuToggle = document.getElementById("menuToggle");
+  window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 10), { passive: true });
+  const menuLabel = lang => {
+    const open = nav.classList.contains("open");
+    const d = DICTS[lang || document.documentElement.lang] || {};
+    menuToggle.setAttribute("aria-label", lang === "en" || !d["aria.menu"] ? (open ? "Close menu" : "Open menu") : d[open ? "aria.menuClose" : "aria.menu"]);
+  };
+  menuToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open);
+    menuLabel();
+    if (open) document.querySelector("#navLinks a").focus();
+  });
+  const closeMenu = () => { nav.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuLabel(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuToggle.focus(); } });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) closeMenu(); });
+  window.matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) closeMenu(); });
+  document.querySelectorAll("#navLinks a").forEach(a => a.addEventListener("click", () => {
+    closeMenu();
+  }));
+
+  // Landscape markers draw in once, when the scene is visible
+  const land = document.getElementById("land");
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { land.classList.add("on"); obs.disconnect(); }
+  }, { threshold: 0.3 }).observe(land);
+
+  // Phones: crop the landscape to house, hórreo, barn and sensor so the markers stay whole
+  const landSvg = document.querySelector(".land-art svg");
+  const phone = matchMedia("(max-width: 600px)");
+  const tablet = matchMedia("(max-width: 900px)");
+  const setCrop = () => landSvg.setAttribute("viewBox", phone.matches ? "150 0 700 260" : tablet.matches ? "130 0 800 260" : "0 0 1200 260");
+  phone.addEventListener("change", setCrop); tablet.addEventListener("change", setCrop); setCrop();
+
+  // The floating WhatsApp button hides over the hero, the FAQ chevrons and the contact block
+  const waFloat = document.querySelector(".wa-float");
+  const covering = new Set();
+  const waWatch = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? covering.add(e.target) : covering.delete(e.target));
+    waFloat.classList.toggle("off", covering.size > 0);
+    waFloat.tabIndex = covering.size ? -1 : 0;
+  });
+  document.querySelectorAll(".hero, #preguntas, #contacto").forEach(el => waWatch.observe(el));
+
+  // ---------- Sector tabs ----------
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      panel.classList.toggle("enter", on);
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectTab(t));
+    t.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); selectTab(tabs[(i + step + tabs.length) % tabs.length], true); }
+      if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+      if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+    });
+  });
+
+  // ---------- Translations ----------
+  // English lives in the HTML; these hold the Galician and Spanish version of each data-i18n key.
+  const GL = {
+    "meta.title": "Con Xeito — O rural tamén pode ir por diante",
+    "meta.desc": "Axudamos a pequenos negocios do rural galego a traballar mellor coa tecnoloxía: automatizamos tarefas, creamos ferramentas dixitais e conectamos o mundo físico. A primeira visita é de balde.",
+    "aria.main": "Principal",
+    "aria.lang": "Idioma",
+    "aria.sectors": "Sectores",
+    "aria.ways": "Que facemos",
+    "aria.notes": "Exemplo de notas dunha visita",
+    "aria.menu": "Abrir o menú",
+    "aria.menuClose": "Pechar o menú",
+    "aria.land": "Paisaxe galega: unha casa de pedra, un hórreo, vacas, unha explotación, un tractor e unha furgoneta unidos pola tecnoloxía",
+    "skip": "Saltar ao contido",
+    "f.email": "Correo electrónico",
+    "f.req": "* Obrigatorio",
+    "nav.ways": "Que facemos",
+    "nav.sectors": "Sectores",
+    "nav.visit": "A visita",
+    "nav.about": "Quen somos",
+    "nav.grants": "Axudas",
+    "nav.faq": "Preguntas",
+    "nav.cta": "Pide a visita",
+    "cta.visit": "Pide a primeira visita de balde",
+    "btn.call": "Chámanos",
+    "wa.text": "Ola Con Xeito, gustaríame pedir a primeira visita.",
+    "hero.title": "O rural tamén pode <em>ir por diante</em>.",
+    "hero.lead": "Axudamos aos pequenos negocios do rural galego a traballar mellor coa tecnoloxía: menos papeis, ferramentas feitas á túa medida e a túa finca vixiada dende o móbil.",
+    "hero.note": "<b>De balde</b> e sen compromiso, en calquera parte de Galicia.",
+    "ways.title": "Tres conxeitos de botarche unha man.",
+    "ways.lead": "Non fai falta saber de tecnoloxía. Abonda con contarnos como traballas; nós pensamos en como aforrarche tempo.",
+    "w1.t": "Automatizamos tarefas",
+    "w1.intro": "Esas tarefas que repites cada día e que che rouban as tardes: facemos que se fagan soas.",
+    "w1.1": "<b>Xestión automática de facturas e documentos.</b><span>Entran e ordénanse sen que as teñas que volver teclear.</span>",
+    "w1.2": "<b>Automatización de correos e pedidos.</b><span>Os pedidos que chegan ao correo van a unha soa lista.</span>",
+    "w1.3": "<b>Asistentes de IA para consultas e xestión.</b><span>Responden ás preguntas de sempre para que non teñas que facelo ti.</span>",
+    "w1.4": "<b>Informes que se fan sós.</b><span>Os números do mes, listos cando os precises.</span>",
+    "w2.t": "Creamos ferramentas dixitais",
+    "w2.intro": "Programas pensados para o conxeito no que xa traballas. Todo nun só sitio, no ordenador ou no móbil.",
+    "w2.1": "<b>Software de xestión adaptado.</b><span>Fai o que ti fas cada día, coas túas palabras.</span>",
+    "w2.2": "<b>Aplicacións internas.</b><span>Ferramentas pequenas para o teu equipo, no móbil ou no ordenador.</span>",
+    "w2.3": "<b>Paneis de control.</b><span>O negocio enteiro nunha soa pantalla.</span>",
+    "w2.4": "<b>Integración entre os programas que xa usas.</b><span>O que apuntas nun sitio aparece nos demais.</span>",
+    "w3.t": "Conectamos o mundo físico",
+    "w3.intro": "Saber como están a túa finca, a túa cámara ou o teu tanque sen ter que ir alá a miralo.",
+    "w3.1": "<b>Sensores de temperatura e humidade.</b><span>Tes os datos sen ter que ir mirar.</span>",
+    "w3.2": "<b>Monitorización de instalacións.</b><span>Cámara, tanque ou invernadoiro, ao teu alcance.</span>",
+    "w3.3": "<b>Control intelixente da rega.</b><span>Controlas a rega dende o móbil.</span>",
+    "w3.4": "<b>Alertas e seguimento a distancia.</b><span>Un aviso no móbil cando hai que actuar.</span>",
+    "ways.foot": "Traballamos coas ferramentas que xa usas e, se precisas <b>as tres cousas</b>, xuntámolas nun só traballo.",
+    "sec.title": "O que poderiamos facer no teu sector.",
+    "sec.lead": "Algúns exemplos para que te fagas unha idea. Escolle o teu.",
+    "sec.foot": "Se o teu caso non está aquí, cóntanolo na visita.",
+    "s1.t": "Turismo rural",
+    "s1.d": "Casas de turismo rural, albergues e apartamentos.",
+    "s2.t": "Produtores",
+    "s2.d": "Queixerías, conserveiras, adegas, horta e obradoiros.",
+    "s3.t": "Gandarías de leite",
+    "s3.d": "Explotacións leiteiras de calquera tamaño.",
+    "s4.t": "Gandaría e agricultura",
+    "s4.d": "Explotacións gandeiras, viñedo, horta e cultivos.",
+    "s5.t": "Talleres e servizos",
+    "s5.d": "Talleres, instaladores, carpintarías e servizos.",
+    "s6.t": "Cooperativas e asociacións",
+    "s6.d": "Cooperativas agrarias, asociacións e comunidades de montes.",
+    "line.1": "Automatizamos tarefas",
+    "line.2": "Creamos ferramentas dixitais",
+    "line.3": "Conectamos o mundo físico",
+    "c1.1.t": "As preguntas de sempre, respondidas",
+    "c1.1.p": "Un asistente responde por WhatsApp a horarios, entradas ou como chegar, tamén de noite e noutros idiomas.",
+    "c1.2.t": "Reservas directas, sen comisións",
+    "c1.2.p": "Calendario e reservas na túa propia web, coordinados coas plataformas que xa usas.",
+    "c1.3.t": "A casa quentiña antes de que cheguen",
+    "c1.3.p": "Calefacción e auga quente dende o móbil, e un aviso se hai unha fuga ou unha porta aberta.",
+    "c2.1.t": "Os pedidos, ordenados sós",
+    "c2.1.p": "Os pedidos que chegan por WhatsApp, teléfono ou correo pasan a unha lista e a factura sae feita.",
+    "c2.2.t": "A túa tenda en liña",
+    "c2.2.p": "Vende directamente a quen che compra, con existencias e envíos controlados nun só sitio.",
+    "c2.3.t": "A cámara frigorífica, vixiada",
+    "c2.3.p": "Sensores que gardan o rexistro de temperaturas para a trazabilidade e avisan se algo se sae de rango.",
+    "c3.1.t": "Os papeis do leite, sen bolígrafo",
+    "c3.1.p": "Análises e datos do tanque recollidos e ordenados sós, listos para a cooperativa ou unha inspección.",
+    "c3.2.t": "Toda a granxa nun panel",
+    "c3.2.p": "Muxiduras, litros, tratamentos e partos nunha soa pantalla, tamén no móbil.",
+    "c3.3.t": "O tanque, controlado de lonxe",
+    "c3.3.p": "Temperatura e nivel do tanque, cun aviso no móbil se algo non vai ben.",
+    "c4.1.t": "O caderno de campo ao día",
+    "c4.1.p": "Tratamentos, colleitas e rexistros obrigatorios que se enchen a partir do que xa anotas.",
+    "c4.2.t": "A explotación dun golpe de vista",
+    "c4.2.p": "Parcelas, cultivos, animais e traballos pendentes nun mapa sinxelo.",
+    "c4.3.t": "Rega intelixente",
+    "c4.3.p": "Sensores de humidade que regan cando fai falta e aforran viaxes á finca só para mirar.",
+    "c5.1.t": "Orzamentos en minutos",
+    "c5.1.p": "Orzamentos e facturas a partir de modelos, sen pasar nada a limpo.",
+    "c5.2.t": "Partes de traballo no móbil",
+    "c5.2.p": "Horas, material e fotos anotados no momento, e ti véslos na oficina.",
+    "c5.3.t": "Mantementos que avisan sós",
+    "c5.3.p": "Os equipos que instalas avisan cando precisan revisión, antes de que fallen.",
+    "c6.1.t": "Comunicación cos socios",
+    "c6.1.p": "Avisos, convocatorias e documentos que chegan a cada socio pola vía que el usa.",
+    "c6.2.t": "Socios e entregas nun só sitio",
+    "c6.2.p": "Un rexistro común de socios, cotas e entregas de produción, sen follas soltas.",
+    "c6.3.t": "Datos de campo compartidos",
+    "c6.3.p": "Estacións meteorolóxicas e sensores comúns que dan información útil a todos os socios.",
+    "visit.title": "Primeiro, imos verte.",
+    "visit.lead": "A <b>primeira visita é de balde</b> e sen compromiso. Imos ao teu negocio, vemos como traballas e dicímosche que cremos que se pode dixitalizar. Se non tes claro que mellorar, explorámolo xuntos.",
+    "st1.t": "Visitámoste",
+    "st1.p": "45-60 minutos no teu negocio, sen custo. Ti ensínasnos o teu día a día; nós escoitamos.",
+    "st2.t": "Dicímosche o que vemos",
+    "st2.p": "Ata tres melloras ordenadas, cada unha co seu custo aproximado e as axudas que poderían cubrir unha parte.",
+    "st3.t": "Comezamos en pequeno",
+    "st3.p": "Empezamos pola mellora máis útil, probámola contigo e só despois a ampliamos.",
+    "st4.t": "Seguimos ao teu carón",
+    "st4.p": "Ensinámosche a usala, sen tecnicismos, e seguimos dispoñibles para soporte e melloras.",
+    "nb.title": "Queixería familiar",
+    "nb.sub": "Exemplo ilustrativo · 3 persoas · vacas e queixo propio",
+    "nb.seen": "O que vimos",
+    "nb.s1": "Os pedidos chegan por WhatsApp e teléfono e apúntanse nunha libreta.",
+    "nb.s2": "Revisan a cámara de frío dúas veces ao día.",
+    "nb.s3": "As facturas fanse unha a unha en Word.",
+    "nb.prop": "O que propoñeriamos",
+    "nb.p1": "Pedidos que van parar a unha lista, coa factura feita.",
+    "nb.p2": "Sensor na cámara cun aviso no móbil.",
+    "nb.foot": "Con custo aproximado de cada unha e as axudas que convén mirar.",
+    "about.title": "Somos Mikel e Bruno.",
+    "about.p1": "Escoitamos as pequenas empresas do rural, coñecemos como traballan e desenvolvemos solucións dixitais á medida. Dende unha web ata unha automatización con IA ou un dispositivo conectado.",
+    "about.p2": "Traballamos en Galicia, preto dos negocios aos que axudamos, porque cremos que a tecnoloxía ten que axustarse ao rural.",
+    "about.area": "Galicia, presencialmente e en remoto",
+    "team.role": "Enxeñeiro de Camiños, Canles e Portos · Enxeñeiro de software",
+    "team.bio": "Son enxeñeiro de Camiños, Canles e Portos e enxeñeiro de software. A enxeñaría civil ensinoume como funcionan de verdade as infraestruturas, a auga e o territorio; o software, como converter o traballo do día a día nunha ferramenta que o fai máis doado. Con Con Xeito xunto as dúas cousas ao servizo dos negocios do rural galego.",
+    "team2.role": "Enxeñeiro de IA · Doutor · Gaiteiro",
+    "team2.bio": "Son enxeñeiro de intelixencia artificial e doutor. Crieime no rural, na casa dos meus pais e na aldea onde pasei boa parte da miña infancia, e son gaiteiro. O amor pola música tradicional levoume a crear Tradisong, unha web para descubrir e practicar música tradicional galega, e ata a construír unha gaita electrónica. Con Con Xeito poño a tecnoloxía ao servizo da xente coa que medrei.",
+    "gr.more": "Ver os programas",
+    "gr.title": "Fondos públicos para dixitalizar o rural.",
+    "gr.lead": "Hai axudas públicas que poden pagar unha parte. Na visita dicímosche cales che tocan e axudámoche a preparalas.",
+    "gr.eu.t": "Unión Europea",
+    "gr.eu.1": "<b>Política Agraria Común (PAC) 2023–2027, con fondos Feader:</b> cofinancia investimentos en explotacións, transformación agroalimentaria e desenvolvemento rural.",
+    "gr.eu.2": "<b>Grupos operativos de innovación (AEI-Agri):</b> proxectos de innovación nos que agricultores e tecnólogos resolven xuntos unha necesidade real.",
+    "gr.eu.link": "Portal agrícola da UE",
+    "gr.gal.0": "<b>IGAPE:</b> axudas á transformación dixital de pemes e autónomos, cofinanciadas co Feder.",
+    "gr.gal.1": "<b>Consellería do Medio Rural:</b> axudas para a modernización de explotacións, a maquinaria de agricultura de precisión e a incorporación de mozos e mozas, cofinanciadas co Feader.",
+    "gr.gal.2": "<b>LEADER, a través da AGADER e do teu Grupo de Desenvolvemento Rural (GDR):</b> apoia, entre outros, investimentos intanxibles para dixitalizar a produción.",
+    "gr.es.t": "Goberno de España",
+    "gr.es.1": "<b>Kit Digital (Red.es, NextGenerationEU):</b> bonos de dixitalización para pemes e autónomos, mentres haxa convocatorias abertas.",
+    "gr.es.2": "<b>Oficinas Acelera pyme</b> e a estratexia de dixitalización do sector agroalimentario e do medio rural do Ministerio de Agricultura.",
+    "faq.title": "Preguntas frecuentes.",
+    "faq.lead": "Non ves a túa? <a href=\"#contacto\">Pregúntanos directamente.</a>",
+    "faq1.q": "Non se me dá ben a tecnoloxía. Isto é para min?",
+    "faq1.a": "Por suposto. É xusto para quen traballamos. Deseñámolo todo para que sexa sinxelo, formámoste paso a paso e estamos dispoñibles sempre que nos precises.",
+    "faq6.q": "Non sei que podería mellorar. Paga a pena a visita?",
+    "faq6.a": "Si, para iso é. Ti ensínasnos como traballas e nós dicímosche o que cremos que se pode facer máis doado. É de balde e non te compromete a nada.",
+    "faq2.q": "Canto custa?",
+    "faq2.a": "Depende do que precises. A primeira visita é de balde e recibirás un custo aproximado de cada proposta antes de decidir nada. Sempre comezamos cun piloto pequeno, e a miúdo as axudas poden cubrir parte do custo.",
+    "faq7.q": "Axudádesme a pedir axudas?",
+    "faq7.a": "Si. Axudámoche a atopar a convocatoria axeitada, a adaptar o proxecto a ela e a preparar a documentación técnica e os orzamentos. A solicitude preséntala ti ou a túa asesoría, xestoría ou cooperativa; traballamos ao seu carón.",
+    "faq3.q": "E se a miña conexión a internet é mala?",
+    "faq3.a": "Escollemos ferramentas que funcionan sen conexión ou con pouca largura de banda, e asesorámoste sobre a conectividade no rural: sensores de baixo consumo que chegan lonxe sen wifi, ou satélite.",
+    "faq4.q": "Teño que cambiar as ferramentas que xa uso?",
+    "faq4.a": "Non. Conectámonos ao que xa tes (WhatsApp, Excel, a túa plataforma de reservas ou o teu programa de contabilidade) e só engadimos o que falta.",
+    "faq5.q": "Os meus datos están seguros?",
+    "faq5.a": "Si. Os teus datos son teus. Só os usamos para contactarte sobre a visita e non os vendemos nin os usamos para outra cousa.",
+    "ct.title": "Pide a túa primeira visita.",
+    "ct.lead": "Déixanos o teu nome e o teu teléfono. Chamámoste en menos de 24 horas para quedar un día. A visita é de balde.",
+    "ct.where": "Onde traballamos",
+    "ct.whereVal": "Galicia, presencialmente e en remoto",
+    "f.name": "Nome",
+    "f.namePh": "O teu nome",
+    "f.phone": "Teléfono ou WhatsApp",
+    "f.msg": "Que che gustaría mellorar?",
+    "f.msgOpt": "(Se non o sabes, tamén vale)",
+    "f.msgPh": "Ex. Gustaríame deixar de pasar os pedidos a man...",
+    "f.more": "Engadir máis datos (opcional)",
+    "f.business": "Nome do negocio",
+    "f.businessPh": "Granxa, casa rural...",
+    "f.sector": "Tipo de negocio",
+    "f.select": "Escolle un...",
+    "f.other": "Outro",
+    "f.emailPh": "ti@exemplo.com",
+    "f.send": "Pide a visita",
+    "f.privacy": "Ao enviar este formulario aceptas que te contactemos sobre a túa solicitude. Non usamos os teus datos para outra cousa. <a href=\"legal.html#privacidade\">Política de privacidade</a>",
+    "ft.about": "Tecnoloxía útil para negocios reais do rural galego. A primeira visita corre da nosa conta.",
+    "ft.company": "Empresa",
+    "ft.privacy": "Política de privacidade",
+    "ft.legal": "Aviso legal",
+    "ft.rights": "Todos os dereitos reservados.",
+    "ft.made": "Feito con agarimo para o rural"
+  };
+
+  const ES = {
+    "meta.title": "Con Xeito — El rural también puede ir por delante",
+    "meta.desc": "Ayudamos a pequeños negocios del rural gallego a trabajar mejor con la tecnología: automatizamos tareas, creamos herramientas digitales y conectamos el mundo físico. La primera visita es gratis.",
+    "aria.main": "Principal",
+    "aria.lang": "Idioma",
+    "aria.sectors": "Sectores",
+    "aria.ways": "Qué hacemos",
+    "aria.notes": "Ejemplo de notas de una visita",
+    "aria.menu": "Abrir el menú",
+    "aria.menuClose": "Cerrar el menú",
+    "aria.land": "Paisaje gallego: una casa de piedra, un hórreo, vacas, una explotación, un tractor y una furgoneta unidos por la tecnología",
+    "skip": "Saltar al contenido",
+    "f.email": "Correo electrónico",
+    "f.req": "* Obligatorio",
+    "nav.ways": "Qué hacemos",
+    "nav.sectors": "Sectores",
+    "nav.visit": "La visita",
+    "nav.about": "Quiénes somos",
+    "nav.grants": "Ayudas",
+    "nav.faq": "Preguntas",
+    "nav.cta": "Pide la visita",
+    "cta.visit": "Pide la primera visita gratis",
+    "btn.call": "Llámanos",
+    "wa.text": "Hola Con Xeito, me gustaría pedir la primera visita.",
+    "hero.title": "El rural también puede <em>ir por delante</em>.",
+    "hero.lead": "Ayudamos a los pequeños negocios del rural gallego a trabajar mejor con la tecnología: menos papeles, herramientas hechas a tu medida y tu finca vigilada desde el móvil.",
+    "hero.note": "<b>Gratis</b> y sin compromiso, en cualquier parte de Galicia.",
+    "ways.title": "Tres maneras de echarte una mano.",
+    "ways.lead": "No hace falta saber de tecnología. Basta con contarnos cómo trabajas; nosotros pensamos en cómo ahorrarte tiempo.",
+    "w1.t": "Automatizamos tareas",
+    "w1.intro": "Esas tareas que repites cada día y que te roban las tardes: hacemos que se hagan solas.",
+    "w1.1": "<b>Gestión automática de facturas y documentos.</b><span>Entran y se ordenan sin que tengas que volver a teclearlas.</span>",
+    "w1.2": "<b>Automatización de correos y pedidos.</b><span>Los pedidos que llegan al correo van a una sola lista.</span>",
+    "w1.3": "<b>Asistentes de IA para consultas y gestión.</b><span>Responden a las preguntas de siempre para que no tengas que hacerlo tú.</span>",
+    "w1.4": "<b>Informes que se hacen solos.</b><span>Los números del mes, listos cuando los necesites.</span>",
+    "w2.t": "Creamos herramientas digitales",
+    "w2.intro": "Programas pensados para la forma en la que ya trabajas. Todo en un solo sitio, en el ordenador o en el móvil.",
+    "w2.1": "<b>Software de gestión adaptado.</b><span>Hace lo que tú haces cada día, con tus palabras.</span>",
+    "w2.2": "<b>Aplicaciones internas.</b><span>Herramientas pequeñas para tu equipo, en el móvil o en el ordenador.</span>",
+    "w2.3": "<b>Paneles de control.</b><span>El negocio entero en una sola pantalla.</span>",
+    "w2.4": "<b>Integración entre los programas que ya usas.</b><span>Lo que apuntas en un sitio aparece en los demás.</span>",
+    "w3.t": "Conectamos el mundo físico",
+    "w3.intro": "Saber cómo están tu finca, tu cámara o tu tanque sin tener que ir hasta allí a mirarlo.",
+    "w3.1": "<b>Sensores de temperatura y humedad.</b><span>Tienes los datos sin tener que ir a mirar.</span>",
+    "w3.2": "<b>Monitorización de instalaciones.</b><span>Cámara, tanque o invernadero, a tu alcance.</span>",
+    "w3.3": "<b>Control inteligente del riego.</b><span>Controlas el riego desde el móvil.</span>",
+    "w3.4": "<b>Alertas y seguimiento a distancia.</b><span>Un aviso en el móvil cuando hay que actuar.</span>",
+    "ways.foot": "Trabajamos con las herramientas que ya usas y, si necesitas <b>las tres cosas</b>, las juntamos en un solo trabajo.",
+    "sec.title": "Lo que podríamos hacer en tu sector.",
+    "sec.lead": "Algunos ejemplos para que te hagas una idea. Elige el tuyo.",
+    "sec.foot": "Si tu caso no está aquí, cuéntanoslo en la visita.",
+    "s1.t": "Turismo rural",
+    "s1.d": "Casas de turismo rural, albergues y apartamentos.",
+    "s2.t": "Productores",
+    "s2.d": "Queserías, conserveras, bodegas, huerta y obradores.",
+    "s3.t": "Ganaderías de leche",
+    "s3.d": "Explotaciones lecheras de cualquier tamaño.",
+    "s4.t": "Ganadería y agricultura",
+    "s4.d": "Explotaciones ganaderas, viñedo, huerta y cultivos.",
+    "s5.t": "Talleres y servicios",
+    "s5.d": "Talleres, instaladores, carpinterías y servicios.",
+    "s6.t": "Cooperativas y asociaciones",
+    "s6.d": "Cooperativas agrarias, asociaciones y comunidades de montes.",
+    "line.1": "Automatizamos tareas",
+    "line.2": "Creamos herramientas digitales",
+    "line.3": "Conectamos el mundo físico",
+    "c1.1.t": "Las preguntas de siempre, respondidas",
+    "c1.1.p": "Un asistente responde por WhatsApp a horarios, entradas o cómo llegar, también de noche y en otros idiomas.",
+    "c1.2.t": "Reservas directas, sin comisiones",
+    "c1.2.p": "Calendario y reservas en tu propia web, coordinados con las plataformas que ya usas.",
+    "c1.3.t": "La casa calentita antes de que lleguen",
+    "c1.3.p": "Calefacción y agua caliente desde el móvil, y un aviso si hay una fuga o una puerta abierta.",
+    "c2.1.t": "Los pedidos, ordenados solos",
+    "c2.1.p": "Los pedidos que llegan por WhatsApp, teléfono o correo pasan a una lista y la factura sale hecha.",
+    "c2.2.t": "Tu tienda online",
+    "c2.2.p": "Vende directamente a quien te compra, con existencias y envíos controlados en un solo sitio.",
+    "c2.3.t": "La cámara frigorífica, vigilada",
+    "c2.3.p": "Sensores que guardan el registro de temperaturas para la trazabilidad y avisan si algo se sale de rango.",
+    "c3.1.t": "Los papeles de la leche, sin bolígrafo",
+    "c3.1.p": "Análisis y datos del tanque recogidos y ordenados solos, listos para la cooperativa o una inspección.",
+    "c3.2.t": "Toda la granja en un panel",
+    "c3.2.p": "Ordeños, litros, tratamientos y partos en una sola pantalla, también en el móvil.",
+    "c3.3.t": "El tanque, controlado a distancia",
+    "c3.3.p": "Temperatura y nivel del tanque, con un aviso en el móvil si algo no va bien.",
+    "c4.1.t": "El cuaderno de campo al día",
+    "c4.1.p": "Tratamientos, cosechas y registros obligatorios que se rellenan a partir de lo que ya apuntas.",
+    "c4.2.t": "La explotación de un vistazo",
+    "c4.2.p": "Parcelas, cultivos, animales y trabajos pendientes en un mapa sencillo.",
+    "c4.3.t": "Riego inteligente",
+    "c4.3.p": "Sensores de humedad que riegan cuando hace falta y ahorran viajes a la finca solo para mirar.",
+    "c5.1.t": "Presupuestos en minutos",
+    "c5.1.p": "Presupuestos y facturas a partir de plantillas, sin pasar nada a limpio.",
+    "c5.2.t": "Partes de trabajo en el móvil",
+    "c5.2.p": "Horas, material y fotos apuntados en el momento, y tú los ves en la oficina.",
+    "c5.3.t": "Mantenimientos que avisan solos",
+    "c5.3.p": "Los equipos que instalas avisan cuando necesitan revisión, antes de que fallen.",
+    "c6.1.t": "Comunicación con los socios",
+    "c6.1.p": "Avisos, convocatorias y documentos que llegan a cada socio por la vía que usa.",
+    "c6.2.t": "Socios y entregas en un solo sitio",
+    "c6.2.p": "Un registro común de socios, cuotas y entregas de producción, sin hojas sueltas.",
+    "c6.3.t": "Datos de campo compartidos",
+    "c6.3.p": "Estaciones meteorológicas y sensores comunes que dan información útil a todos los socios.",
+    "visit.title": "Primero, vamos a verte.",
+    "visit.lead": "La <b>primera visita es gratis</b> y sin compromiso. Vamos a tu negocio, vemos cómo trabajas y te decimos qué creemos que se puede digitalizar. Si no tienes claro qué mejorar, lo exploramos juntos.",
+    "st1.t": "Te visitamos",
+    "st1.p": "45-60 minutos en tu negocio, sin coste. Tú nos enseñas tu día a día; nosotros escuchamos.",
+    "st2.t": "Te decimos lo que vemos",
+    "st2.p": "Hasta tres mejoras ordenadas, cada una con su coste aproximado y las ayudas que podrían cubrir una parte.",
+    "st3.t": "Empezamos en pequeño",
+    "st3.p": "Empezamos por la mejora más útil, la probamos contigo y solo después la ampliamos.",
+    "st4.t": "Seguimos a tu lado",
+    "st4.p": "Te enseñamos a usarla, sin tecnicismos, y seguimos disponibles para soporte y mejoras.",
+    "nb.title": "Quesería familiar",
+    "nb.sub": "Ejemplo ilustrativo · 3 personas · vacas y queso propio",
+    "nb.seen": "Lo que vimos",
+    "nb.s1": "Los pedidos llegan por WhatsApp y teléfono y se apuntan en una libreta.",
+    "nb.s2": "Revisan la cámara de frío dos veces al día.",
+    "nb.s3": "Las facturas se hacen una a una en Word.",
+    "nb.prop": "Lo que propondríamos",
+    "nb.p1": "Pedidos que caen solos en una lista, con la factura hecha.",
+    "nb.p2": "Sensor en la cámara con un aviso en el móvil.",
+    "nb.foot": "Con coste aproximado de cada una y las ayudas que conviene mirar.",
+    "about.title": "Somos Mikel y Bruno.",
+    "about.p1": "Escuchamos a las pequeñas empresas del rural, conocemos cómo trabajan y desarrollamos soluciones digitales a medida. Desde una web hasta una automatización con IA o un dispositivo conectado.",
+    "about.p2": "Trabajamos en Galicia, cerca de los negocios a los que ayudamos, porque creemos que la tecnología tiene que ajustarse al rural.",
+    "about.area": "Galicia, presencial y en remoto",
+    "team.role": "Ingeniero de Caminos, Canales y Puertos · Ingeniero de software",
+    "team.bio": "Soy ingeniero de Caminos, Canales y Puertos e ingeniero de software. La ingeniería civil me enseñó cómo funcionan de verdad las infraestructuras, el agua y el territorio; el software, cómo convertir el trabajo del día a día en una herramienta que lo hace más fácil. Con Con Xeito uno ambas cosas al servicio de los negocios del rural gallego.",
+    "team2.role": "Ingeniero de IA · Doctor · Gaitero",
+    "team2.bio": "Soy ingeniero de inteligencia artificial y doctor. Me crié en el rural, en la casa de mis padres y en la aldea donde pasé buena parte de mi infancia, y soy gaitero. El cariño por la música tradicional me llevó a crear Tradisong, una web para descubrir y practicar música tradicional gallega, e incluso a construir una gaita electrónica. Con Con Xeito pongo la tecnología al servicio de la gente con la que crecí.",
+    "gr.more": "Ver los programas",
+    "gr.title": "Fondos públicos para digitalizar el rural.",
+    "gr.lead": "Hay ayudas públicas que pueden pagar una parte. En la visita te decimos cuáles te tocan y te ayudamos a prepararlas.",
+    "gr.eu.t": "Unión Europea",
+    "gr.eu.1": "<b>Política Agraria Común (PAC) 2023–2027, con fondos Feader:</b> cofinancia inversiones en explotaciones, transformación agroalimentaria y desarrollo rural.",
+    "gr.eu.2": "<b>Grupos operativos de innovación (AEI-Agri):</b> proyectos de innovación en los que agricultores y tecnólogos resuelven juntos una necesidad real.",
+    "gr.eu.link": "Portal agrícola de la UE",
+    "gr.gal.0": "<b>IGAPE:</b> ayudas a la transformación digital de pymes y autónomos, cofinanciadas con el Feder.",
+    "gr.gal.1": "<b>Consellería do Medio Rural:</b> ayudas para la modernización de explotaciones, la maquinaria de agricultura de precisión y la incorporación de jóvenes, cofinanciadas con el Feader.",
+    "gr.gal.2": "<b>LEADER, a través de la AGADER y de tu Grupo de Desarrollo Rural (GDR):</b> apoya, entre otras, inversiones intangibles para digitalizar la producción.",
+    "gr.es.t": "Gobierno de España",
+    "gr.es.1": "<b>Kit Digital (Red.es, NextGenerationEU):</b> bonos de digitalización para pymes y autónomos, mientras haya convocatorias abiertas.",
+    "gr.es.2": "<b>Oficinas Acelera pyme</b> y la estrategia de digitalización del sector agroalimentario y del medio rural del Ministerio de Agricultura.",
+    "faq.title": "Preguntas frecuentes.",
+    "faq.lead": "¿No ves la tuya? <a href=\"#contacto\">Pregúntanos directamente.</a>",
+    "faq1.q": "No se me da bien la tecnología. ¿Esto es para mí?",
+    "faq1.a": "Por supuesto. Es justo para quien trabajamos. Lo diseñamos todo para que sea sencillo, te formamos paso a paso y estamos disponibles siempre que nos necesites.",
+    "faq6.q": "No sé qué podría mejorar. ¿Merece la pena la visita?",
+    "faq6.a": "Sí, para eso es. Tú nos enseñas cómo trabajas y nosotros te decimos lo que creemos que se puede hacer más fácil. Es gratis y no te compromete a nada.",
+    "faq2.q": "¿Cuánto cuesta?",
+    "faq2.a": "Depende de lo que necesites. La primera visita es gratis y recibirás un coste aproximado de cada propuesta antes de decidir nada. Siempre empezamos con un piloto pequeño, y a menudo las ayudas pueden cubrir parte del coste.",
+    "faq7.q": "¿Me ayudáis a pedir ayudas?",
+    "faq7.a": "Sí. Te ayudamos a encontrar la convocatoria adecuada, a adaptar el proyecto a ella y a preparar la documentación técnica y los presupuestos. La solicitud la presentas tú o tu asesoría, gestoría o cooperativa; trabajamos a su lado.",
+    "faq3.q": "¿Y si mi conexión a internet es mala?",
+    "faq3.a": "Elegimos herramientas que funcionan sin conexión o con poco ancho de banda, y te asesoramos sobre la conectividad en el rural: sensores de bajo consumo que llegan lejos sin wifi, o satélite.",
+    "faq4.q": "¿Tengo que cambiar las herramientas que ya uso?",
+    "faq4.a": "No. Nos conectamos a lo que ya tienes (WhatsApp, Excel, tu plataforma de reservas o tu programa de contabilidad) y solo añadimos lo que falta.",
+    "faq5.q": "¿Mis datos están seguros?",
+    "faq5.a": "Sí. Tus datos son tuyos. Solo los usamos para contactarte sobre la visita y no los vendemos ni los usamos para otra cosa.",
+    "ct.title": "Pide tu primera visita.",
+    "ct.lead": "Déjanos tu nombre y tu teléfono. Te llamamos en menos de 24 horas para quedar un día. La visita es gratis.",
+    "ct.where": "Dónde trabajamos",
+    "ct.whereVal": "Galicia, presencial y en remoto",
+    "f.name": "Nombre",
+    "f.namePh": "Tu nombre",
+    "f.phone": "Teléfono o WhatsApp",
+    "f.msg": "¿Qué te gustaría mejorar?",
+    "f.msgOpt": "(Si no lo sabes, también vale)",
+    "f.msgPh": "Ej. Me gustaría dejar de pasar los pedidos a mano...",
+    "f.more": "Añadir más datos (opcional)",
+    "f.business": "Nombre del negocio",
+    "f.businessPh": "Granja, casa rural...",
+    "f.sector": "Tipo de negocio",
+    "f.select": "Elige uno...",
+    "f.other": "Otro",
+    "f.emailPh": "tu@ejemplo.com",
+    "f.send": "Pide la visita",
+    "f.privacy": "Al enviar este formulario aceptas que te contactemos sobre tu solicitud. No usamos tus datos para otra cosa. <a href=\"legal.html#privacidade\">Política de privacidad</a>",
+    "ft.about": "Tecnología útil para negocios reales del rural gallego. La primera visita corre de nuestra cuenta.",
+    "ft.company": "Empresa",
+    "ft.privacy": "Política de privacidad",
+    "ft.legal": "Aviso legal",
+    "ft.rights": "Todos los derechos reservados.",
+    "ft.made": "Hecho con cariño para el rural"
+  };
+
+  // English-only strings that are not in the HTML
+  const EN = {
+    "meta.title": "Con Xeito — The countryside can lead the way too",
+    "meta.desc": "We help small rural businesses in Galicia work better with technology: we automate tasks, build digital tools and connect the physical world. The first visit is free.",
+    "wa.text": "Hi Con Xeito, I'd like to book the first visit."
+  };
+
+  const DICTS = { gl: GL, es: ES, en: EN };
+  const DEFAULT_LANG = "gl";
+  const SUPPORTED = ["gl", "es", "en"];
+
+  const ariaEls = document.querySelectorAll("[data-i18n-aria]");
+  ariaEls.forEach(el => el.dataset.enAria = el.getAttribute("aria-label"));
+  const textEls = document.querySelectorAll("[data-i18n]");
+  const phEls = document.querySelectorAll("[data-i18n-ph]");
+  const metaDesc = document.querySelector('meta[name="description"]');
+  textEls.forEach(el => el.dataset.en = el.innerHTML);
+  phEls.forEach(el => el.dataset.enPh = el.placeholder);
+
+  const MSG = {
+    ok: {
+      gl: "Grazas! Recibimos a túa solicitude e chamarémoste en menos de 24 horas para quedar.",
+      es: "¡Gracias! Hemos recibido tu solicitud y te llamaremos en menos de 24 horas para quedar.",
+      en: "Thank you! We've received your request and will call you within 24 hours to arrange the visit."
+    },
+    missing: {
+      gl: "Fáltanos o teu nome e un teléfono para poder chamarte.",
+      es: "Nos falta tu nombre y un teléfono para poder llamarte.",
+      en: "We need your name and a phone number to call you back."
+    },
+    phone: {
+      gl: "Revisa o teléfono: precisamos polo menos 9 cifras para poder chamarte.",
+      es: "Revisa el teléfono: necesitamos al menos 9 cifras para poder llamarte.",
+      en: "Please check the phone number: we need at least 9 digits to call you back."
+    },
+    sending: { gl: "Enviando…", es: "Enviando…", en: "Sending…" },
+    email: {
+      gl: "Revisa o correo: parece que lle falta algo.",
+      es: "Revisa el correo: parece que le falta algo.",
+      en: "Please check the email address; something seems to be missing."
+    },
+    fail: {
+      gl: "Non se puido enviar. Proba de novo ou escríbenos por WhatsApp.",
+      es: "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.",
+      en: "We couldn't send your request. Please try again or message us on WhatsApp."
+    }
+  };
+
+  function updateContactLinks(dict) {
+    const waText = dict["wa.text"] ?? EN["wa.text"];
+    document.querySelectorAll('[data-contact="tel"]').forEach(a => a.href = "tel:" + CONTACT.phone);
+    document.querySelectorAll('[data-contact="wa"]').forEach(a => a.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(waText));
+    document.querySelectorAll('[data-contact="mail"]').forEach(a => { a.href = "mailto:" + CONTACT.email; a.textContent = CONTACT.email; });
+  }
+
+  function setLang(lang) {
+    if (!SUPPORTED.includes(lang)) lang = DEFAULT_LANG;
+    const dict = DICTS[lang];
+    const t = key => lang === "en" ? undefined : dict[key];
+    textEls.forEach(el => { if (el.dataset.i18n) el.innerHTML = t(el.dataset.i18n) ?? el.dataset.en; });
+    const sendBtn = document.querySelector("#contactForm button[type=submit]");
+    if (sendBtn.disabled) sendBtn.querySelector("span").textContent = MSG.sending[lang] || MSG.sending.en;
+    phEls.forEach(el => el.placeholder = t(el.dataset.i18nPh) ?? el.dataset.enPh);
+    ariaEls.forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria) ?? el.dataset.enAria));
+    menuLabel(lang);
+    document.title = dict["meta.title"];
+    metaDesc.content = dict["meta.desc"];
+    document.documentElement.lang = lang;
+    document.getElementById("formLang").value = lang;
+    document.querySelectorAll(".lang-switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    updateContactLinks(dict);
+    const shown = document.getElementById("formMsg");
+    if (shown && shown.dataset.kind && shown.textContent) shown.textContent = MSG[shown.dataset.kind][lang] || MSG[shown.dataset.kind].en;
+    try { localStorage.setItem("lang", lang); } catch (_) {}
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let initial;
+  try { initial = localStorage.getItem("lang"); } catch (_) {}
+  setLang(initial || DEFAULT_LANG);
+
+  // ---------- Contact form ----------
+  const form = document.getElementById("contactForm");
+  const formMsg = document.getElementById("formMsg");
+  const emailInput = document.getElementById("email");
+  const say = (kind, cls) => {
+    formMsg.className = "form-msg " + cls;
+    formMsg.dataset.kind = kind;
+    formMsg.textContent = MSG[kind][document.documentElement.lang] || MSG[kind].en;
+  };
+  form.addEventListener("input", e => {
+    e.target.removeAttribute("aria-invalid");
+    if (formMsg.classList.contains("ok") || formMsg.classList.contains("err")) { formMsg.className = "form-msg"; formMsg.textContent = ""; delete formMsg.dataset.kind; }
+  });
+  const phoneInput = document.getElementById("phone");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll("[required]").forEach(f => {
+      const bad = !f.value.trim();
+      if (bad) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
+      if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { say("missing", "err"); firstBad.focus(); return; }
+    if (!/^[\d\s+().-]+$/.test(phoneInput.value.trim()) || phoneInput.value.replace(/\D/g, "").length < 9) {
+      phoneInput.setAttribute("aria-invalid", "true");
+      say("phone", "err"); phoneInput.focus(); return;
+    }
+    if (emailInput.value.trim() && !/^\S+@\S+\.\S+$/.test(emailInput.value)) {
+      emailInput.closest("details").open = true;
+      emailInput.setAttribute("aria-invalid", "true");
+      say("email", "err"); emailInput.focus(); return;
+    }
+
+    if (form.getAttribute("action") !== "#") {
+      const btn = form.querySelector('button[type="submit"]');
+      const label = btn.querySelector("span");
+      const labelKey = label.dataset.i18n;
+      btn.disabled = true;
+      label.removeAttribute("data-i18n");
+      label.textContent = MSG.sending[document.documentElement.lang] || MSG.sending.en;
+      formMsg.className = "form-msg"; formMsg.textContent = "";
+      const restore = () => { btn.disabled = false; label.dataset.i18n = labelKey; setLang(document.documentElement.lang); };
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+      } catch (_) {
+        restore();
+        say("fail", "err");
+        btn.focus();
+        return;
+      }
+      restore();
+    }
+    say("ok", "ok");
+    formMsg.focus();
+    form.reset();
+    document.getElementById("formLang").value = document.documentElement.lang;
+  });
+</script>
+</body>
+</html>
