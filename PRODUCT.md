@@ -39,7 +39,7 @@ Use cases are grouped by sector; the same cases are meant to be reused in outrea
 
 ## Brand Commitments
 
-- Name: Ten Xeito (renamed from Con Xeito, Dec 2026). Rural consultancy arm of Galaico (parent tech entity that handles invoicing and payments). Domain is still conxeito.space until a new one is chosen. Leaf/sprout logo mark.
+- Name: Ten Xeito (renamed from Con Xeito, Dec 2026). Rural consultancy arm of Galaico (parent tech entity that handles invoicing and payments). Domain: tenxeito.com (not yet registered as of Dec 2026). Leaf/sprout logo mark.
 - Voice: plain, close, no jargon, Galician first.
 - Green as the brand colour family; illustrated Galician rural landscape (hórreo, stone house, cows, sensor post).
 
