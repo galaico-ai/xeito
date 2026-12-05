@@ -12,11 +12,11 @@ Owners of small businesses in rural Galicia: rural tourism houses, food producer
 
 ## Product Purpose
 
-Con Xeito helps these businesses work better with practical technology. Success is a visitor asking for the free first visit (by form, phone or WhatsApp).
+Ten Xeito helps these businesses work better with practical technology. Success is a visitor asking for the free first visit (by form, phone or WhatsApp).
 
 ## Positioning
 
-Close, in-person and Galician: "O rural tamén pode ir por diante". Con Xeito goes to the business, looks at how it works and says what it thinks can be digitalised, before anyone pays anything. Not another web agency or AI consultancy.
+Close, in-person and Galician: "O rural tamén pode ir por diante". Ten Xeito goes to the business, looks at how it works and says what it thinks can be digitalised, before anyone pays anything. Not another web agency or AI consultancy.
 
 ## Operating Context
 
@@ -26,7 +26,7 @@ Three lines of work (agreed with Mikel, Nov 2026):
 2. **Creamos ferramentas dixitais** – management software adapted to the business, internal apps, control panels, integration between programs.
 3. **Conectamos o mundo físico** – temperature and humidity sensors, monitoring of installations, smart irrigation control, alerts and remote follow-up.
 
-The first visit is free and is a diagnosis: Con Xeito explains what it believes can be digitalised. If the owner has no idea what to improve, Con Xeito helps explore it. The visits exist to build trust. Then: clear proposal with approximate cost and possible grants, small pilot, training and support.
+The first visit is free and is a diagnosis: Ten Xeito explains what it believes can be digitalised. If the owner has no idea what to improve, Ten Xeito helps explore it. The visits exist to build trust. Then: clear proposal with approximate cost and possible grants, small pilot, training and support.
 
 Use cases are grouped by sector; the same cases are meant to be reused in outreach emails.
 
@@ -39,7 +39,7 @@ Use cases are grouped by sector; the same cases are meant to be reused in outrea
 
 ## Brand Commitments
 
-- Name: Con Xeito. Leaf/sprout logo mark.
+- Name: Ten Xeito (renamed from Con Xeito, Dec 2026). Rural consultancy arm of Galaico (parent tech entity that handles invoicing and payments). Domain is still conxeito.space until a new one is chosen. Leaf/sprout logo mark.
 - Voice: plain, close, no jargon, Galician first.
 - Green as the brand colour family; illustrated Galician rural landscape (hórreo, stone house, cows, sensor post).
 

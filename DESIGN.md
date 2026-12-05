@@ -1,5 +1,5 @@
 ---
-name: Con Xeito
+name: Ten Xeito
 description: Practical technology for small rural Galician businesses, told as a walk through a parish where it already works.
 colors:
   cal: "#f5f3ee"
@@ -142,7 +142,7 @@ components:
     padding: "28px 28px 24px"
 ---
 
-# Design System: Con Xeito
+# Design System: Ten Xeito
 
 ## Overview
 
